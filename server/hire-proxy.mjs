@@ -78,8 +78,12 @@ async function verifyTx(txHash) {
   if (!payOk) return { ok: false, error: 'tx not to PayTo / USDT' }
 
   if (TAG) {
-    const needle = TAG.startsWith('0x') ? TAG.slice(2).toLowerCase() : TAG.toLowerCase()
-    if (needle && !input.includes(needle.replace(/^0x/, ''))) {
+    // Attribution may appear as ASCII in hex dump OR as hex-encoded UTF-8 bytes
+    // (Celo withAttribution appends hex of the tag string, e.g. 63656c6f5f… for "celo_…").
+    const ascii = TAG.startsWith('0x') ? TAG.slice(2).toLowerCase() : TAG.toLowerCase()
+    const asHex = Buffer.from(TAG.replace(/^0x/, ''), 'utf8').toString('hex').toLowerCase()
+    const ok = (ascii && input.includes(ascii)) || (asHex && input.includes(asHex))
+    if (!ok) {
       return { ok: false, error: 'attribution tag missing in calldata (cannot credit later)' }
     }
   }
