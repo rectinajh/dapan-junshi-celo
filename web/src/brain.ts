@@ -4,7 +4,7 @@ import { diplomacyStance, PERSONA, type Candidate } from './junshi'
 
 const API =
   (import.meta.env.VITE_JUNSHI_API as string | undefined) ||
-  'https://www.sanguoxiangqi.cn/emerge-api/junshi'
+  'https://www.sanguoxiangqi.cn/celo-api/junshi'
 
 export type BrainSource = 'deepseek' | 'local'
 export type BrainReply = { pick: number; line: string; source: BrainSource }
