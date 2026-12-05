@@ -8,4 +8,4 @@ web/.qmuse/
 *.log
 .env
 .env.*
-!.env.example
+!.env.exampleassets/demo-video/

@@ -29,6 +29,8 @@
 | Independent hire tx | **待填** — 非 PayTo 钱包（如 `0x2467…dcdA7`）+ **0.01 USDT** → Demo「Pay hire with wallet」 |
 | Independent user note | Non-team wallet; not self-transfer |
 | Demo URL | https://www.sanguoxiangqi.cn/celo-junshi/ |
+| Walkthrough video | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
+| X | https://x.com/wingoaaal (followed @Celo / @CeloDevs) |
 | Agent Vault proof | Screenshot / note (login can satisfy) |
 | Screenshots | `assets/screenshot-hire.jpg` · `assets/screenshot-board.jpg` |
 | Submit pack | [`SUBMIT_PACK.md`](./SUBMIT_PACK.md)（粘贴文案 + `loops project create`） |

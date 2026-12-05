@@ -79,7 +79,7 @@ loops project create --event agents-open-for-business \
   --repo-url https://github.com/rectinajh/dapan-junshi-celo \
   --demo-url https://www.sanguoxiangqi.cn/celo-junshi/ \
   --logo assets/cover.png \
-  --video-url "<Loom或YouTube walkthrough>" \
+  --video-url https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 \
   --screenshot assets/shots/lobby.png \
   --screenshot assets/shots/board.png \
   --bounty-ids 8e75a6d8-8da4-483d-82bf-2274df0356f0 \
@@ -90,8 +90,8 @@ loops project create --event agents-open-for-business \
   --answer "x402 PayTo address=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
   --answer "Named user=Table host / player who hires a capped AI counselor to sit a three-house elimination game; volume from hackathon demo + tagged mainnet hire." \
   --answer "Altana Agent Wallets track details=Altana wallet 0xB675…1b33 (EIP-7702=EOA); session cap=1 USD₮/day allowlist=USDT expiry=2026-12-15; grant https://celoscan.io/tx/0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50 revoke https://celoscan.io/tx/0xc2fd0e8f95b29e0c6143fd48da0febe23bde31c6907d38f9d194c3cf5fd77084" \
-  --answer "Team contacts=<姓名, email, Telegram, X>" \
-  --answer "Founder and/or Project Handles on X=<https://x.com/...>" \
+  --answer "Team contacts=Rectina JH, rectinajh@gmail.com, X @wingoaaal" \
+  --answer "Founder and/or Project Handles on X=https://x.com/wingoaaal" \
   --answer "Follow @Celo and @CeloDevs on X=yes"
 # 先看 draft；确认后再加 --confirm
 ```
