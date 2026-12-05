@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
-  "name": "大盘军师 · 付费坐镇",
-  "description": "三人象棋坐镇军师：链下合法着择着与台词；Celo 上收雇佣费、Altana session 限额内付推理费。未经验身的 agent 不得收费上桌。",
+  "name": "Counselor's Table — Paid War Agent",
+  "description": "Hire a Self-verified war counselor for a three-camp Mediterranean board game (Rome / Carthage / Macedon). Play stays off-chain; Celo handles ERC-8004 identity, tagged hire fees, and Altana session spend limits. Unverified agents cannot charge.",
   "image": "https://www.sanguoxiangqi.cn/celo-junshi/cover.png",
   "services": [
     {

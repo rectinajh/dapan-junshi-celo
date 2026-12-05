@@ -17,7 +17,7 @@ import {
 // 原生 SVG 节点画盘（QMuse 会剥掉 <img>/SVG <image>/data: 底图）
 import { BoardFace } from './BoardFace'
 
-/** 魏红 / 蜀墨 / 吴绿 —— 与正式客户端 SanrenBoard 一致 */
+/** Rome red / Carthage ink / Macedon green */
 const SEAT_INK = ['#c22a2f', '#1e2422', '#1f8a4c']
 const FACE = 'Kaiti SC, STKaiti, KaiTi, Songti SC, Noto Serif SC, PingFang SC, sans-serif'
 const PIECE_R_BASE = OPT_PIECE_R * 1.08
@@ -150,13 +150,13 @@ export function Board({
   }
 
   return (
-    <div className={`sanren ${yourTurn ? 'your-turn' : ''} ${thinkingLabel ? 'thinking' : ''}`} role="group" aria-label="三人象棋盘面">
+    <div className={`sanren ${yourTurn ? 'your-turn' : ''} ${thinkingLabel ? 'thinking' : ''}`} role="group" aria-label="Three-camp Mediterranean board">
       <div
         className="sanren-stage"
         style={narrow ? { aspectRatio: String(vb[2] / vb[3]) } : undefined}
       >
         <div className="you-chip" aria-hidden>
-          你坐这边 · {['魏', '蜀', '吴'][humanSeat] ?? ''}
+          Your side · {['Rome', 'Carthage', 'Macedon'][humanSeat] ?? ''}
         </div>
         {thinkingLabel ? <div className="think-chip">{thinkingLabel}</div> : null}
         <div className="sanren-rot" style={rotStyle}>
@@ -165,7 +165,7 @@ export function Board({
             className="sanren-overlay"
             viewBox={vb.join(' ')}
             role="img"
-            aria-label="三国象棋圆盘落子层"
+            aria-label="Three-camp circular board hit layer"
             onClick={onClick}
           >
             <defs>

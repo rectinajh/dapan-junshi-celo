@@ -1,72 +1,67 @@
-# Loops 提交清单 · Agents Open for Business
+# Loops submission checklist · Agents Open for Business
 
-| 项 | 值 |
-|----|-----|
-| 截止 | 2026-12-07 09:00 GMT（上海 17:00） |
-| 公开仓 | https://github.com/rectinajh/dapan-junshi-celo |
-| 主赛道 | Altana Smart Agentic Wallets |
-| 顺手 | Self Agent ID · Agent Vault（登录轻量） |
-| 不报 | Stablecoin Corridors |
+| | |
+|---|---|
+| Deadline | 2026-12-07 09:00 GMT (Shanghai 17:00) |
+| Public repo | https://github.com/rectinajh/dapan-junshi-celo |
+| Primary track | Altana Smart Agentic Wallets |
+| Also | Self Agent ID · Agent Vault (login-light) |
+| Not entering | Stablecoin Corridors |
+| Theme | Rome · Carthage · Macedon (Mediterranean counselors) |
 
-## 证据表（提交前填齐）
+## Evidence table (fill before submit)
 
-| 证据 | 填这里 |
-|------|--------|
-| Attribution tag | _报名后粘贴_ |
+| Evidence | Value |
+|----------|-------|
+| Attribution tag | _paste after enroll_ |
 | x402 PayTo | _0x…_ |
-| ERC-8004 agentId | _注册后填_ |
-| 8004scan 链接 | https://8004scan.io/… |
-| Self Agent ID | _验身后填_ |
+| ERC-8004 agentId | _after register_ |
+| 8004scan | https://8004scan.io/… |
+| Self Agent ID | _after verify_ |
 | Altana wallet | _0x…_ |
-| Session 限额摘要 | cap=… / allowlist=… / expiry=… |
+| Session limits | cap=… / allowlist=… / expiry=… |
 | Revoke tx | https://celoscan.io/tx/… |
-| 独立用户雇佣 tx | https://celoscan.io/tx/… |
-| 独立用户说明 | 团队外钱包；非自转 |
-| 演示 URL | https://www.sanguoxiangqi.cn/celo-junshi/ （已上线；可先本地 demo 解锁） |
-| Agent Vault 登录证明 | 截图 / 说明（登录即达标） |
-| Skill | `.agents/skills/loops-agents-open-for-business/`（已 `npx loopshouse add`） |
+| Independent hire tx | https://celoscan.io/tx/… |
+| Independent user note | Non-team wallet; not self-transfer |
+| Demo URL | https://www.sanguoxiangqi.cn/celo-junshi/ (live; local demo unlock OK for UX) |
+| Agent Vault proof | Screenshot / note (login can satisfy) |
+| Skill | `.claude/skills/loops-agents-open-for-business/` via `npx loopshouse add` |
 
-## 评委 30 秒三亮点
+## 30-second judge pitch
 
-1. **真雇佣：** 独立钱包付一笔打标佣金才解锁坐镇  
-2. **真限额：** Altana session 管住军师花钱，可一笔收回  
-3. **真身份：** ERC-8004 + Self，未验身不能收费上桌  
+1. **Real hire:** independent wallet pays a tagged fee before sitting unlocks  
+2. **Real cap:** Altana session bounds counselor spend; one-tx revoke  
+3. **Real identity:** ERC-8004 + Self — unverified agents cannot charge  
 
-## 可粘贴简介（Altana + Self）
+## Pasteable blurb
 
-**Title:** Dapan Junshi — hire a capped Xiangqi agent on Celo  
+**Title:** Counselor's Table — hire a capped Mediterranean war agent on Celo  
 
-**One-liner:** Off-chain three-player Chinese chess; on Celo the junshi agent has an ERC-8004 (+ Self) identity, collects a tagged hire fee over x402, and spends only inside an Altana session key (cap, allowlist, expiry, revocable).  
+**One-liner:** Off-chain three-camp board (Rome / Carthage / Macedon); on Celo the counselor has ERC-8004 (+ Self), collects a tagged hire fee over x402, and spends only inside an Altana session (cap, allowlist, expiry, revocable).  
 
-**What is new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke. The board rules come from our existing open-source Sanren Xiangqi base.  
+**What's new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke, English Mediterranean skin. Board rules come from our existing open-source three-camp engine.  
 
-**Tracks:** Altana Smart Agentic Wallets (primary), Self Agent ID, Agent Vault login demo.  
+**Tracks:** Altana (primary), Self Agent ID, Agent Vault login demo.  
 
-**Named user / real job:** An independent wallet hired the junshi and unlocked a sitting game; the agent played legal moves only and can pay its own inference inside the session cap.
-
-## 赛道自检
+## Track self-check
 
 ### Altana
-
-- [ ] 非托管 Altana wallet  
-- [ ] Session：spend cap + allowlist + expiry  
+- [ ] Non-custodial Altana wallet  
+- [ ] Session: spend cap + allowlist + expiry  
 - [ ] Revoke tx hash  
-- [ ] （加分）session 内 x402 自付  
+- [ ] (Bonus) x402 self-pay inside session  
 
 ### Self Agent ID
+- [ ] Counselor attached to Self  
+- [ ] Service uses Self to gate charging  
+- [ ] Payment via x402 / tagged stablecoin  
 
-- [ ] 军师挂 Self  
-- [ ] 服务用 Self 决定能否收费  
-- [ ] 付款走 x402 / 打标稳定币  
+### Agent Vault (light)
+- [ ] Counselor logs into the game site via Agent Vault  
+- [ ] Separate small on-chain x402  
 
-### Agent Vault（轻量）
-
-- [ ] 军师经 Agent Vault 登录现有游戏站（无需刷卡）  
-- [ ] 另有一笔链上 x402  
-
-## 提交前
-
-- [ ] 公开 GitHub 可打开  
-- [ ] 主网活动均带 tag  
-- [ ] README 新旧边界清楚  
-- [ ] 独立用户非自转  
+## Before submit
+- [ ] Public GitHub opens  
+- [ ] Mainnet activity carries tag  
+- [ ] README old/new boundary clear  
+- [ ] Independent user is not self-transfer  

@@ -37,7 +37,7 @@ export function initialSanrenPieces(map: SanrenMap = SANREN_MAP): MapPiece[] {
 
 /** Match reference SanrenBoard: seat0 帅/魏, seat1 将/蜀, seat2 王/吴 */
 const GENERAL_ZH = ["帅", "将", "王"];
-const SOLDIER_ZH = ["魏", "蜀", "吴"];
+const SOLDIER_ZH = ["R", "C", "M"];
 const OTHER_ZH: Partial<Record<Piece, string>> = {
   [Piece.Advisor]: "士",
   [Piece.Elephant]: "象",

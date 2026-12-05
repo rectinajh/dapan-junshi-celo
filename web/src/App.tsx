@@ -58,9 +58,9 @@ const SHARE_URL = 'www.sanguoxiangqi.cn/celo-junshi'
 const ONBOARD_KEY = 'junshi.onboarded.celo.v1'
 
 const ONBOARD_STEPS = [
-  { title: '你先走', body: '开局轮到你。棋盘下方是你的营，带绿圈的棋子可以走——点一颗，再点粉色落点。' },
-  { title: '对面有两位军师', body: '魏·仲达谨慎、吴·公瑾锐进（或蜀·孔明）。它们会自动落子，也会合纵、结盟、背盟。' },
-  { title: '想联手就遣使', body: '轮到你时点「遣使结盟」。但你一坐大，盟友就可能倒戈——这就是合纵连横。' },
+  { title: 'You move first', body: 'Your camp is at the bottom. Green-ringed pieces can move — tap one, then a pink square.' },
+  { title: 'Two counselors opposite', body: 'Rome·Scipio is patient; Carthage·Hannibal strikes hard; Macedon·Antipater deals in pacts. They move alone — and may betray you.' },
+  { title: 'Send an envoy', body: 'On your turn tap “Send envoy”. If you grow too strong, your ally may flip — classic balance of power.' },
 ]
 
 export default function App() {
@@ -76,8 +76,8 @@ export default function App() {
   const [thinking, setThinking] = useState<Seat | null>(null)
   const [bubble, setBubble] = useState<Bubble>({
     seat: null,
-    who: '大盘军师',
-    text: '一张桌上两位军师各怀心思：合纵打强、连横保弱。你坐镇一营，看智能体如何结盟、如何背盟。',
+    who: "Counselor's Table",
+    text: 'Two counselors share a table: strike the strong, spare the weak for now. Sit one camp and watch them pact — or betray.',
   })
   const [log, setLog] = useState<LogRow[]>([])
   const [lastFrom, setLastFrom] = useState<number | null>(null)
@@ -123,13 +123,13 @@ export default function App() {
     const r = await verifyHire(hireTx.trim())
     setHireBusy(false)
     if (!r.ok) {
-      setHireMsg(r.error || '验单失败')
+      setHireMsg(r.error || 'verify failed')
       return
     }
     const next = { hired: true, demo: !!r.demo, txHash: hireTx.trim(), payer: r.payer, checkedAt: Date.now() }
     saveHire(next)
     setHire(next)
-    setHireMsg('雇佣已确认，可以开始坐镇')
+    setHireMsg('Hire confirmed — you can start sitting')
   }
 
   async function onDemoUnlock() {
@@ -138,11 +138,11 @@ export default function App() {
     const r = await unlockDemo()
     setHireBusy(false)
     if (!r.ok) {
-      setHireMsg(r.error || 'demo 解锁失败')
+      setHireMsg(r.error || 'demo unlock failed')
       return
     }
     setHire(loadHire())
-    setHireMsg('本地 demo 已解锁（不计分）')
+    setHireMsg('Local demo unlocked (not scored)')
   }
 
   const pushLog = (row: LogRow) => setLog((l) => [row, ...l].slice(0, 40))
@@ -150,14 +150,14 @@ export default function App() {
     quotesRef.current = [...quotesRef.current, q].slice(-30)
   }
 
-  /** 结算外交：背盟 / 合纵 / 到期，大事请 DeepSeek 写檄文 */
+  /** Settle diplomacy; big events ask DeepSeek for a line */
   const settleDiplomacy = useCallback(async (b: BoardState, gen: number, mover: Seat, capturedSeat: Seat | null, defeated: Seat | null) => {
     const hs = humanRef.current
     let d = diploRef.current
     const cap = onCapture(b, d, mover, capturedSeat, hs)
     d = cap.next
     if (defeated != null) {
-      d = recordEvent(d, { ply: b.ply, kind: 'elim', seat: mover, text: `${SEAT_NAME[mover]}灭${SEAT_NAME[defeated]}` })
+      d = recordEvent(d, { ply: b.ply, kind: 'elim', seat: mover, text: `${SEAT_NAME[mover]} eliminates ${SEAT_NAME[defeated]}` })
     }
     const tick = tickDiplomacy(b, d, hs)
     d = tick.next
@@ -186,7 +186,7 @@ export default function App() {
         pushQuote({ who: junshiTag(speaker), line: text, source: r ? 'deepseek' : 'local' })
         await sleep(1600)
       } else if (ev.kind === 'betray' || ev.kind === 'expire') {
-        setBubble({ seat: null, who: '探马', text: ev.text, kind: ev.kind === 'betray' ? 'betray' : undefined })
+        setBubble({ seat: null, who: 'Scout', text: ev.text, kind: ev.kind === 'betray' ? 'betray' : undefined })
         await sleep(900)
       }
     }
@@ -222,7 +222,7 @@ export default function App() {
       if (watch) {
         await sleep(360)
       } else {
-        // 最少停顿一下让棋盘动感可见，DeepSeek 回来就走，别干等
+        // brief pause so the board animates; move as soon as DeepSeek returns
         ;[reply] = await Promise.all([brainMove(b, seat, d, cands), sleep(280)])
       }
       if (gen !== aiGen.current) return
@@ -266,9 +266,9 @@ export default function App() {
       setLastFrom(m.from.x)
       setLastTo(m.to.x)
       setEnvoyOpen(false)
-      setBubble({ seat: humanSeat, who: '你', text: explainMove(before, humanSeat, m, res.captured, diploRef.current, '') })
-      const lab = res.captured !== Piece.Empty ? '吃子' : '调位'
-      pushLog({ ply: res.board.ply, who: `你·${SEAT_NAME[humanSeat]}`, seat: humanSeat, desc: lab, source: 'you' })
+      setBubble({ seat: humanSeat, who: 'You', text: explainMove(before, humanSeat, m, res.captured, diploRef.current, '') })
+      const lab = res.captured !== Piece.Empty ? 'capture' : 'reposition'
+      pushLog({ ply: res.board.ply, who: `You·${SEAT_NAME[humanSeat]}`, seat: humanSeat, desc: lab, source: 'you' })
       const gen = aiGen.current
       setBusy(true)
       await settleDiplomacy(res.board, gen, humanSeat, res.capturedSeat as Seat | null, res.defeated as Seat | null)
@@ -285,8 +285,8 @@ export default function App() {
       if (busy || b.turn !== humanSeat) {
         setBubble({
           seat: null,
-          who: '提示',
-          text: thinking != null ? `${junshiTag(thinking)} 还在落子，稍等片刻。` : '先等军师走完，再轮到你。',
+          who: 'Hint',
+          text: thinking != null ? `${junshiTag(thinking)} is still moving — wait a beat.` : 'Wait for the counselor, then it is your turn.',
         })
         return
       }
@@ -300,7 +300,7 @@ export default function App() {
       if (cell.seat === humanSeat && cell.piece !== Piece.Empty) {
         const next = moves.filter((mv: LegalMove) => mv.from.x === node).map((mv: LegalMove) => mv.to.x)
         if (!next.length) {
-          setBubble({ seat: humanSeat, who: '提示', text: '这颗子这手无路可走，换一颗带绿圈的试试。' })
+          setBubble({ seat: humanSeat, who: 'Hint', text: 'That piece has no move — try another green-ringed piece.' })
           setSelected(null)
           setTargets([])
           return
@@ -312,13 +312,13 @@ export default function App() {
       if (cell.seat != null && cell.piece !== Piece.Empty) {
         setBubble({
           seat: null,
-          who: '提示',
-          text: `那是${SEAT_NAME[cell.seat as Seat]}营的子。点下方带绿圈的——那是你的棋。`,
+          who: 'Hint',
+          text: `That piece belongs to ${SEAT_NAME[cell.seat as Seat]}. Tap a green-ringed piece of yours.`,
         })
       } else if (selected != null) {
-        setBubble({ seat: null, who: '提示', text: '落点不对。先点绿圈己方子，再点粉色圆点落子。' })
+        setBubble({ seat: null, who: 'Hint', text: 'Wrong square. Tap a green-ringed piece, then a pink landing.' })
       } else {
-        setBubble({ seat: null, who: '提示', text: '先点一颗带绿圈的己方子，再点粉色落点。' })
+        setBubble({ seat: null, who: 'Hint', text: 'Tap a green-ringed piece first, then a pink landing.' })
       }
       setSelected(null)
       setTargets([])
@@ -344,7 +344,7 @@ export default function App() {
 
   function start() {
     if (!loadHire().hired) {
-      setHireMsg('请先完成 Celo 雇佣付款（或本地 demo 解锁）')
+      setHireMsg('Pay the Celo hire fee first (or use local demo unlock)')
       return
     }
     resetCommon()
@@ -353,7 +353,7 @@ export default function App() {
     scenarioRef.current = null
     setScenario(null)
     setHumanSeat(seat)
-    // 坐镇特权：你先手。否则默认坐蜀时魏军师会先吃你的马，普通用户会懵。
+    // Sitting privilege: you move first so the opening is not confusing.
     const b = initialBoard()
     b.turn = seat
     setB(b)
@@ -363,8 +363,8 @@ export default function App() {
     const others = ([0, 1, 2] as const).filter((i) => i !== seat).map((i) => junshiTag(i))
     setBubble({
       seat: seat,
-      who: '轮到你了',
-      text: `你坐镇${SEAT_NAME[seat]}营，先走一手。下方带绿圈的是你的棋——点一颗，再点粉色落点。对面是${others.join('、')}。`,
+      who: 'Your move',
+      text: `You sit ${SEAT_NAME[seat]} — move first. Green rings are yours: tap a piece, then a pink square. Facing ${others.join(' & ')}.`,
     })
     if (!localStorage.getItem(ONBOARD_KEY)) setOnboard(0)
   }
@@ -380,7 +380,7 @@ export default function App() {
     const t = tickDiplomacy(b, d0, null)
     setD(t.next)
     setMode('watch')
-    setBubble({ seat: null, who: '残局速览', text: `${sc.title}：${sc.blurb}` })
+    setBubble({ seat: null, who: 'Quick watch', text: `${sc.title}: ${sc.blurb}` })
     void (async () => {
       await sleep(1400)
       await settleOpening(t.events)
@@ -419,7 +419,7 @@ export default function App() {
     const b = boardRef.current
     if (!b) return
     const seat = b.turn as Seat
-    setBubble({ seat: null, who: '合纵参谋', text: askJunshiAdvice(b, seat, legalMoves(b, seat), diploRef.current).replace('【参谋】', '') })
+    setBubble({ seat: null, who: 'Staff advice', text: askJunshiAdvice(b, seat, legalMoves(b, seat), diploRef.current).replace('[Staff] ', '') })
   }
 
   async function sendEnvoy(target: Seat) {
@@ -433,8 +433,8 @@ export default function App() {
     const gen = aiGen.current
     setBusy(true)
     setThinking(target)
-    setBubble({ seat: humanSeat, who: '你', text: `遣使赴${SEAT_NAME[target]}营：愿与贵营联手，共击${SEAT_NAME[third]}。` })
-    const event = `${SEAT_NAME[humanSeat]}营遣使，邀你联手攻${SEAT_NAME[third]}；局势判断：${verdict.reason}`
+    setBubble({ seat: humanSeat, who: 'You', text: `Envoy to ${SEAT_NAME[target]}: join us against ${SEAT_NAME[third]}.` })
+    const event = `${SEAT_NAME[humanSeat]} sends an envoy to ally against ${SEAT_NAME[third]}; read: ${verdict.reason}`
     const [r] = await Promise.all([
       brainSpeak(b, target, verdict.next, 'reply', event, verdict.accept ? 'accept' : 'reject'),
       sleep(700),
@@ -442,11 +442,11 @@ export default function App() {
     if (gen !== aiGen.current) return
     setThinking(null)
     setBusy(false)
-    const fallback = verdict.accept ? `${verdict.reason}，此盟可结。` : `${verdict.reason}，恕难从命。`
+    const fallback = verdict.accept ? `${verdict.reason} — the pact stands.` : `${verdict.reason} — we decline.`
     const text = r?.line ?? fallback
     setBubble({
       seat: target,
-      who: `${junshiTag(target)}${verdict.accept ? ' · 应允' : ' · 回绝'}`,
+      who: `${junshiTag(target)}${verdict.accept ? ' · accepts' : ' · refuses'}`,
       text,
       source: r ? 'deepseek' : 'local',
       kind: verdict.accept ? 'pact' : undefined,
@@ -463,8 +463,8 @@ export default function App() {
       .slice()
       .sort((x, y) => (y.source === 'deepseek' ? 1 : 0) - (x.source === 'deepseek' ? 1 : 0) || y.line.length - x.line.length)
     const input: ReportInput = {
-      subtitle: mode === 'watch' && scenario ? `残局 · ${scenario.title}` : `你坐镇${SEAT_NAME[humanSeat]}营`,
-      verdict: endgameChronicle(b, mode === 'play' ? humanSeat : null, w, diploRef.current).split('外交大事')[0]!,
+      subtitle: mode === 'watch' && scenario ? `Watch · ${scenario.title}` : `You sat ${SEAT_NAME[humanSeat]}`,
+      verdict: endgameChronicle(b, mode === 'play' ? humanSeat : null, w, diploRef.current).split(' Diplomacy:')[0]!,
       ply: b.ply,
       power: aliveSeats(b).map((seat) => ({ seat, value: Math.round(s[seat] / 100) })),
       chronicle: diploRef.current.chronicle,
@@ -500,21 +500,21 @@ export default function App() {
   const envoyWhy = !board
     ? ''
     : busy || board.turn !== humanSeat
-      ? '轮到你时才能遣使'
+      ? 'Send an envoy on your turn'
       : myAlly != null
-        ? `已与${SEAT_NAME[myAlly]}有盟`
+        ? `Already allied with ${SEAT_NAME[myAlly]}`
         : aliveSeats(board).length < 3
-          ? '只剩两家，无需结盟'
+          ? 'Only two camps left — no pact needed'
           : board.ply - lastEnvoyPly < 3
-            ? '刚遣过使，再走几手'
-            : '邀一位军师联手打第三家'
+            ? 'Envoy just sent — wait a few moves'
+            : 'Invite a counselor to hit the third camp'
 
   return (
     <div id="app">
       <header className="top">
         <div>
-          <h1>大盘军师</h1>
-          <p className="tag">付费坐镇 · Celo 身份与限额收银</p>
+          <h1>Counselor's Table</h1>
+          <p className="tag">Paid sitting · Celo identity & capped cashier</p>
         </div>
         {mode === 'home' ? (
           <a className="link" href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noreferrer">
@@ -522,7 +522,7 @@ export default function App() {
           </a>
         ) : (
           <button className="btn ghost small" type="button" onClick={goHome}>
-            返回
+            Back
           </button>
         )}
       </header>
@@ -530,22 +530,22 @@ export default function App() {
       {mode === 'home' ? (
         <>
           <section className="card hero">
-            <h2>雇军师坐镇（Celo）</h2>
+            <h2>Hire a counselor (Celo)</h2>
             <p className="muted">
-              棋在链下；链上只做<strong>ERC-8004 身份</strong>、<strong>打标雇佣费</strong>与<strong>Altana 限额</strong>。
-              未经验身的军师不能收费上桌。所有着法仍只在合法着里选。
+              The board stays off-chain; chain only does <strong>ERC-8004 identity</strong>, a <strong>tagged hire fee</strong>, and <strong>Altana limits</strong>.
+              Unverified counselors cannot charge. Moves stay inside legalMoves.
             </p>
             <div className="hire-box">
               <div className="muted small">
-                Self：{hireCfg == null ? '…' : hireCfg.selfVerified ? '已验身可收费' : '未验身（拒收佣）'}
+                Self: {hireCfg == null ? '…' : hireCfg.selfVerified ? 'verified — can charge' : 'unverified (no fee)'}
                 {' · '}
-                Tag：{hireCfg?.attributionTagPresent ? '已配置' : '未配置'}
+                Tag: {hireCfg?.attributionTagPresent ? 'set' : 'missing'}
                 {hireCfg?.agentId ? ` · agent #${hireCfg.agentId}` : ''}
                 {hireCfg?.priceUsdt ? ` · ${hireCfg.priceUsdt} USD₮` : ''}
               </div>
               {hire.hired ? (
                 <p className="hire-ok">
-                  已雇佣{hire.demo ? '（demo，不计分）' : ''}
+                  Hired{hire.demo ? ' (demo, not scored)' : ''}
                   {hire.txHash ? ` · ${hire.txHash.slice(0, 10)}…` : ''}
                   <button
                     className="btn ghost small"
@@ -556,13 +556,13 @@ export default function App() {
                       setHireMsg('')
                     }}
                   >
-                    清除
+                    Clear
                   </button>
                 </p>
               ) : (
                 <>
                   <label className="field">
-                    <span>雇佣交易 hash（Celo 主网）</span>
+                    <span>Hire tx hash (Celo mainnet)</span>
                     <input
                       value={hireTx}
                       onChange={(e) => setHireTx(e.target.value)}
@@ -572,11 +572,11 @@ export default function App() {
                   </label>
                   <div className="actions">
                     <button className="btn envoy" type="button" disabled={hireBusy || !hireTx.trim()} onClick={() => void onVerifyHire()}>
-                      验单解锁
+                      Verify & unlock
                     </button>
                     {hireCfg?.allowDemo ? (
                       <button className="btn ghost" type="button" disabled={hireBusy} onClick={() => void onDemoUnlock()}>
-                        本地 demo
+                        Local demo
                       </button>
                     ) : null}
                   </div>
@@ -585,20 +585,20 @@ export default function App() {
               {hireMsg ? <p className="muted small">{hireMsg}</p> : null}
             </div>
             <label className="field">
-              <span>你坐哪营</span>
+              <span>Your camp</span>
               <select value={seatPick} onChange={(e) => setSeatPick(Number(e.target.value) as Seat)}>
-                <option value={0}>魏（对手：蜀·孔明、吴·公瑾）</option>
-                <option value={1}>蜀（对手：魏·仲达、吴·公瑾）</option>
-                <option value={2}>吴（对手：魏·仲达、蜀·孔明）</option>
+                <option value={0}>Rome (vs Carthage·Hannibal, Macedon·Antipater)</option>
+                <option value={1}>Carthage (vs Rome·Scipio, Macedon·Antipater)</option>
+                <option value={2}>Macedon (vs Rome·Scipio, Carthage·Hannibal)</option>
               </select>
             </label>
             <button className="btn primary" type="button" onClick={start} disabled={!hire.hired}>
-              开始坐镇
+              Start sitting
             </button>
           </section>
           <section className="card">
-            <h2>30 秒看懂合纵连横</h2>
-            <p className="muted">三营全由军师代打，快进到外交高光，结束自动出战报图。</p>
+            <h2>30-second balance of power</h2>
+            <p className="muted">All three camps AI-driven — skip to diplomacy highlights, then auto report art.</p>
             <div className="scenarios">
               {SCENARIOS.map((sc) => (
                 <button key={sc.id} className="scenario" type="button" onClick={() => startScenario(sc)}>
@@ -615,43 +615,43 @@ export default function App() {
             <div className="hud-top">
               <div className={`turn ${yourTurn ? 'yours' : ''}`}>
                 {w != null
-                  ? `终局 · ${SEAT_NAME[w]}营胜`
+                  ? `End · ${SEAT_NAME[w]} wins`
                   : mode === 'watch'
                     ? watchDone
-                      ? '速览结束'
-                      : `观战 · ${scenario?.title ?? ''}`
+                      ? 'Watch finished'
+                      : `Watch · ${scenario?.title ?? ''}`
                     : yourTurn
-                      ? '轮到你了'
+                      ? 'Your turn'
                       : thinking != null
-                        ? `${junshiTag(thinking)} 落子中…`
-                        : `行棋：${board ? SEAT_NAME[board.turn] : ''}营`}
+                        ? `${junshiTag(thinking)} moving…`
+                        : `Turn: ${board ? SEAT_NAME[board.turn] : ''}`}
               </div>
-              <span className={`ai-badge ${online ? 'on' : 'off'}`} title="军师大脑状态">
+              <span className={`ai-badge ${online ? 'on' : 'off'}`} title="Counselor brain">
                 {mode === 'watch'
-                  ? '快进 · 外交台词 DeepSeek'
+                  ? 'Fast-forward · DeepSeek lines'
                   : lastSource === 'local' || !online
-                    ? '本地兜底'
-                    : 'DeepSeek 决策'}
+                    ? 'Local fallback'
+                    : 'DeepSeek pick'}
               </span>
             </div>
             <div className="muted small">
-              {board ? `第 ${board.ply} 手` : ''}
-              {mode === 'play' ? ` · 你执${SEAT_NAME[humanSeat]}（先手）` : ''}
-              {myAlly != null && mode === 'play' ? ` · 与${SEAT_NAME[myAlly]}有盟` : ''}
+              {board ? `Ply ${board.ply}` : ''}
+              {mode === 'play' ? ` · You hold ${SEAT_NAME[humanSeat]} (first)` : ''}
+              {myAlly != null && mode === 'play' ? ` · Allied with ${SEAT_NAME[myAlly]}` : ''}
             </div>
 
-            <div className="bars" aria-label="局势天平">
+            <div className="bars" aria-label="Power balance">
               {rows.map((r) => (
                 <div key={r.seat} className={`bar-row seat-${r.seat}`}>
                   <span className="bar-name">
                     {SEAT_NAME[r.seat]}
-                    <em>{mode === 'play' && r.seat === humanSeat ? '你' : junshiTag(r.seat).split('·')[1]}</em>
+                    <em>{mode === 'play' && r.seat === humanSeat ? 'you' : junshiTag(r.seat).split('·')[1]}</em>
                   </span>
                   <span className="bar-track">
                     <span className="bar-fill" style={{ width: `${r.pct}%` }} />
                   </span>
                   <span className="bar-val">{r.value}</span>
-                  {r.ally != null ? <span className="bar-ally">盟{SEAT_NAME[r.ally]}</span> : null}
+                  {r.ally != null ? <span className="bar-ally">+{SEAT_NAME[r.ally]}</span> : null}
                 </div>
               ))}
             </div>
@@ -659,7 +659,7 @@ export default function App() {
             {mode === 'play' ? (
               <div className="actions">
                 <button className="btn" type="button" onClick={ask} disabled={busy}>
-                  合纵参谋
+                  Staff advice
                 </button>
                 <button
                   className="btn envoy"
@@ -668,10 +668,10 @@ export default function App() {
                   title={envoyWhy}
                   onClick={() => setEnvoyOpen((v) => !v)}
                 >
-                  遣使结盟
+                  Send envoy
                 </button>
                 <button className="btn ghost" type="button" onClick={start}>
-                  再来一局
+                  New game
                 </button>
               </div>
             ) : null}
@@ -683,7 +683,7 @@ export default function App() {
                     const third = ([0, 1, 2] as const).find((i) => i !== humanSeat && i !== t)!
                     return (
                       <button key={t} className="btn" type="button" onClick={() => void sendEnvoy(t)}>
-                        联{SEAT_NAME[t]}攻{SEAT_NAME[third]}
+                        Ally {SEAT_NAME[t]} vs {SEAT_NAME[third]}
                       </button>
                     )
                   })}
@@ -692,10 +692,10 @@ export default function App() {
           </div>
 
           <div className={`bubble card ${bubble.kind ?? ''}`} aria-live="polite">
-            <div className={`avatar seat-${bubble.seat ?? 'x'}`}>{bubble.seat != null ? SEAT_NAME[bubble.seat] : '谋'}</div>
+            <div className={`avatar seat-${bubble.seat ?? 'x'}`}>{bubble.seat != null ? SEAT_NAME[bubble.seat].slice(0, 3) : 'CX'}</div>
             <div className="bubble-body">
               <div className="bubble-who">
-                {thinking != null ? `${junshiTag(thinking)} 思考中…` : bubble.who}
+                {thinking != null ? `${junshiTag(thinking)} thinking…` : bubble.who}
                 {bubble.source === 'deepseek' && thinking == null ? <span className="src">DeepSeek</span> : null}
               </div>
               <div className="bubble-text">{bubble.text}</div>
@@ -715,7 +715,7 @@ export default function App() {
                 yourTurn={yourTurn}
                 movableNodes={movableNodes}
                 thinkingLabel={
-                  thinking != null ? `${junshiTag(thinking)} 思考中…` : null
+                  thinking != null ? `${junshiTag(thinking)} thinking…` : null
                 }
               />
             ) : null}
@@ -723,23 +723,23 @@ export default function App() {
               {mode === 'play'
                 ? yourTurn
                   ? selected != null
-                    ? '再点粉色落点走子；点别处可取消。'
-                    : '点带绿圈的己方棋子，再点粉色落点。'
-                  : '军师回合会自动走，稍等。'
-                : '观战中：三营均由军师代打。'}
+                    ? 'Tap a pink square to move; tap elsewhere to cancel.'
+                    : 'Tap a green-ringed piece, then a pink landing.'
+                  : 'Counselor turn — waiting.'
+                : 'Watching: all three camps are AI-driven.'}
             </p>
           </div>
 
           {ended && board ? (
             <div className="card end" role="status">
-              <strong>小三国志</strong>
+              <strong>Mediterranean Dispatch</strong>
               <p>{endgameChronicle(board, mode === 'play' ? humanSeat : null, w, diplo)}</p>
               <div className="actions">
                 <button className="btn" type="button" onClick={() => void makeReport()}>
-                  生成战报图
+                  Make report art
                 </button>
                 <button className="btn ghost light" type="button" onClick={mode === 'play' ? start : () => scenario && startScenario(scenario)}>
-                  再来一局
+                  New game
                 </button>
               </div>
             </div>
@@ -748,8 +748,8 @@ export default function App() {
           {log.length ? (
             <div className="card log">
               <button className="log-toggle" type="button" onClick={() => setLogOpen((v) => !v)}>
-                <strong>着法记录</strong>
-                <span>{logOpen ? '收起' : `展开 · 最近 ${Math.min(8, log.length)} 手`}</span>
+                <strong>Move log</strong>
+                <span>{logOpen ? 'Hide' : `Show · last ${Math.min(8, log.length)}`}</span>
               </button>
               {logOpen ? (
                 <ol>
@@ -759,7 +759,7 @@ export default function App() {
                       <span className={`log-who seat-${r.seat}`}>{r.who}</span>
                       <span className="log-desc">{r.desc}</span>
                       <span className={`log-src ${r.source}`}>
-                        {r.source === 'deepseek' ? 'DeepSeek' : r.source === 'local' ? '本地' : '你'}
+                        {r.source === 'deepseek' ? 'DeepSeek' : r.source === 'local' ? 'local' : 'you'}
                       </span>
                     </li>
                   ))}
@@ -787,7 +787,7 @@ export default function App() {
                   setOnboard(null)
                 }}
               >
-                跳过
+                Skip
               </button>
               <button
                 className="btn primary inline"
@@ -799,7 +799,7 @@ export default function App() {
                   } else setOnboard(onboard + 1)
                 }}
               >
-                {onboard + 1 >= ONBOARD_STEPS.length ? '开打' : '下一步'}
+                {onboard + 1 >= ONBOARD_STEPS.length ? 'Play' : 'Next'}
               </button>
             </div>
           </div>
@@ -809,14 +809,14 @@ export default function App() {
       {report ? (
         <div className="modal" role="dialog" aria-modal="true" onClick={() => setReport(null)}>
           <div className="modal-card report" onClick={(e) => e.stopPropagation()}>
-            <img src={report} alt="小三国志战报" />
-            <p className="muted small">手机上长按图片保存，或点下方按钮下载。</p>
+            <img src={report} alt="Mediterranean dispatch report" />
+            <p className="muted small">Long-press to save on mobile, or download below.</p>
             <div className="actions">
-              <a className="btn primary inline" href={report} download="小三国志战报.png">
-                保存战报
+              <a className="btn primary inline" href={report} download="mediterranean-dispatch.png">
+                Save report
               </a>
               <button className="btn ghost" type="button" onClick={() => setReport(null)}>
-                关闭
+                Close
               </button>
             </div>
           </div>

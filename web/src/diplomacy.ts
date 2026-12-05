@@ -1,7 +1,7 @@
 import type { BoardState } from './lib/rules/index'
 
 export type Seat = 0 | 1 | 2
-export const SEAT_NAME = ['魏', '蜀', '吴'] as const
+export const SEAT_NAME = ['Rome', 'Carthage', 'Macedon'] as const
 
 export type Alliance = {
   a: Seat
@@ -91,10 +91,10 @@ export function areAllied(d: DiploState, x: Seat, y: Seat) {
 }
 
 export function allianceText(d: DiploState): string {
-  if (!d.alliances.length) return '无'
+  if (!d.alliances.length) return 'none'
   return d.alliances
-    .map((a) => `${SEAT_NAME[a.a]}${SEAT_NAME[a.b]}${a.by === 'junshi' ? '合纵' : '结盟'}`)
-    .join('；')
+    .map((a) => `${SEAT_NAME[a.a]}–${SEAT_NAME[a.b]} ${a.by === 'junshi' ? 'coalition' : 'pact'}`)
+    .join('; ')
 }
 
 function strongest(board: BoardState): Seat | null {
@@ -136,18 +136,18 @@ export function proposeAlliance(
   const reject = (reason: string): ProposalVerdict => ({
     accept: false,
     reason,
-    next: { ...d, chronicle: [...d.chronicle, ev(false, `${SEAT_NAME[target]}拒${SEAT_NAME[from]}之盟：${reason}`)] },
+    next: { ...d, chronicle: [...d.chronicle, ev(false, `${SEAT_NAME[target]} refuses ${SEAT_NAME[from]}: ${reason}`)] },
   })
-  if (alive.length < 3) return reject('只剩两家，已无合纵余地')
-  if (board.eliminated?.[target]) return reject('该营已灭')
-  if (allianceOf(d, target) || allianceOf(d, from)) return reject('已有盟约在身')
+  if (alive.length < 3) return reject('only two camps left — no room for a coalition')
+  if (board.eliminated?.[target]) return reject('that camp is already out')
+  if (allianceOf(d, target) || allianceOf(d, from)) return reject('already bound by a pact')
   const grudge = d.grudges.find(
     (g) => g.betrayer === from && g.victim === target && board.ply - g.ply < GRUDGE_PLIES,
   )
-  if (grudge) return reject('前番背盟之仇未消')
+  if (grudge) return reject('betrayal grudge still burns')
   const top = strongest(board)
-  if (top === from) return reject(`${SEAT_NAME[from]}已是最强，联你等于养虎`)
-  if (top === target) return reject(`${SEAT_NAME[target]}自恃最强，不屑结盟`)
+  if (top === from) return reject(`${SEAT_NAME[from]} already leads — allying would feed a tiger`)
+  if (top === target) return reject(`${SEAT_NAME[target]} feels strongest and scorns a pact`)
   const al: Alliance = {
     a: from,
     b: target,
@@ -157,13 +157,13 @@ export function proposeAlliance(
   }
   return {
     accept: true,
-    reason: `${SEAT_NAME[third]}最强，联手压之`,
+    reason: `${SEAT_NAME[third]} leads — pressure them together`,
     next: {
       ...d,
       alliances: [...d.alliances, al],
       chronicle: [
         ...d.chronicle,
-        ev(true, `${SEAT_NAME[from]}${SEAT_NAME[target]}结盟，共击${SEAT_NAME[third]}（${PLAYER_PACT_PLIES}手为期）`),
+        ev(true, `${SEAT_NAME[from]}–${SEAT_NAME[target]} pact vs ${SEAT_NAME[third]} (${PLAYER_PACT_PLIES} plies)`),
       ],
     },
   }
@@ -191,7 +191,7 @@ export function tickDiplomacy(board: BoardState, d: DiploState, humanSeat: Seat 
   for (const al of d.alliances) {
     if (board.eliminated?.[al.a] || board.eliminated?.[al.b] || alive.length < 3) {
       alliances = alliances.filter((x) => x !== al)
-      events.push({ ply: board.ply, kind: 'expire', text: `${SEAT_NAME[al.a]}${SEAT_NAME[al.b]}之盟随局势瓦解` })
+      events.push({ ply: board.ply, kind: 'expire', text: `${SEAT_NAME[al.a]}–${SEAT_NAME[al.b]} pact collapses with the board` })
       continue
     }
     if (board.ply >= al.untilPly) {
@@ -201,7 +201,7 @@ export function tickDiplomacy(board: BoardState, d: DiploState, humanSeat: Seat 
         continue
       }
       alliances = alliances.filter((x) => x !== al)
-      events.push({ ply: board.ply, kind: 'expire', text: `${SEAT_NAME[al.a]}${SEAT_NAME[al.b]}盟约期满` })
+      events.push({ ply: board.ply, kind: 'expire', text: `${SEAT_NAME[al.a]}–${SEAT_NAME[al.b]} pact expires` })
       continue
     }
     if (board.ply - al.sincePly < MIN_PACT_AGE) continue
@@ -221,7 +221,7 @@ export function tickDiplomacy(board: BoardState, d: DiploState, humanSeat: Seat 
           ply: board.ply,
           kind: 'betray',
           seat: me,
-          text: `${SEAT_NAME[me]}背盟！${SEAT_NAME[third]}已弱，${SEAT_NAME[ally]}坐大，${SEAT_NAME[me]}倒戈相向`,
+          text: `${SEAT_NAME[me]} breaks the pact! ${SEAT_NAME[third]} is weak, ${SEAT_NAME[ally]} grows — ${SEAT_NAME[me]} turns`,
         })
         break
       }
@@ -236,14 +236,14 @@ export function tickDiplomacy(board: BoardState, d: DiploState, humanSeat: Seat 
         (g) =>
           rest.includes(g.betrayer) && rest.includes(g.victim) && board.ply - g.ply < GRUDGE_PLIES,
       )
-      // 两家都是军师、最强一家领先明显、彼此无旧怨 → 自发合纵
+      // Two AI camps, one clear leader, no fresh grudge → spontaneous coalition
       if (coalitionHolds(s, top, rest) && !rest.includes(humanSeat as Seat) && !hasGrudge) {
         const [a, b] = rest as [Seat, Seat]
         alliances.push({ a, b, sincePly: board.ply, untilPly: board.ply + COALITION_PLIES, by: 'junshi' })
         events.push({
           ply: board.ply,
           kind: 'coalition',
-          text: `${SEAT_NAME[a]}${SEAT_NAME[b]}二军师合纵，共抗最强之${SEAT_NAME[top]}`,
+          text: `${SEAT_NAME[a]} & ${SEAT_NAME[b]} counselors coalition vs leading ${SEAT_NAME[top]}`,
         })
       }
     }
@@ -270,8 +270,8 @@ export function onCapture(
     seat: mover,
     text:
       mover === humanSeat
-        ? `你（${SEAT_NAME[mover]}）出手吃${SEAT_NAME[victim]}子，盟约当场破裂`
-        : `${SEAT_NAME[mover]}突袭盟友${SEAT_NAME[victim]}，背盟！`,
+        ? `You (${SEAT_NAME[mover]}) took from ${SEAT_NAME[victim]} — pact broken`
+        : `${SEAT_NAME[mover]} strikes ally ${SEAT_NAME[victim]} — betrayal!`,
   }
   return {
     next: {

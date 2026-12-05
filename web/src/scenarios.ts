@@ -5,10 +5,10 @@ export type Scenario = {
   id: string
   title: string
   blurb: string
-  /** 观战视角 */
+  /** Spectator seat */
   viewSeat: Seat
   build: () => { board: BoardState; diplo: DiploState }
-  /** 高光事件之后再走几手就收官出战报 */
+  /** Plies after the highlight before closing the report */
   afterHighlightPlies: number
   maxPlies: number
 }
@@ -23,8 +23,8 @@ function strip(board: BoardState, seat: Seat, spots: Array<[number, number]>) {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'coalition',
-    title: '二军师合纵围强蜀',
-    blurb: '蜀子力独大，魏、吴两位军师不约而同放下彼此恩怨，合纵围蜀。',
+    title: 'Two counselors vs strong Carthage',
+    blurb: 'Carthage leads in material. Rome and Macedon set grudges aside and coalition against Hannibal’s camp.',
     viewSeat: 1,
     afterHighlightPlies: 18,
     maxPlies: 45,
@@ -45,8 +45,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'betray',
-    title: '吴蜀之盟，背刺于后',
-    blurb: '蜀吴结盟共击魏；魏势一衰、蜀渐坐大，吴军师倒戈，转与魏合纵。',
+    title: 'Carthage–Macedon pact, then the knife',
+    blurb: 'Carthage and Macedon ally against Rome; once Rome weakens and Carthage swells, Macedon flips and coalitions with Rome.',
     viewSeat: 1,
     afterHighlightPlies: 9,
     maxPlies: 45,
@@ -58,10 +58,20 @@ export const SCENARIOS: Scenario[] = [
         [1, 2],
         [7, 0],
       ])
-      strip(board, 2, [[0, 0]])
       const diplo = emptyDiplo()
-      diplo.alliances.push({ a: 1, b: 2, sincePly: 0, untilPly: 40, by: 'player' })
-      diplo.chronicle.push({ ply: 0, kind: 'ally', seat: 2, text: '蜀吴结盟，共击魏（40手为期）' })
+      diplo.alliances.push({
+        a: 1,
+        b: 2,
+        sincePly: 0,
+        untilPly: 40,
+        by: 'player',
+      })
+      diplo.chronicle.push({
+        ply: 0,
+        kind: 'ally',
+        seat: 2,
+        text: 'Carthage–Macedon pact vs Rome (40 plies)',
+      })
       return { board, diplo }
     },
   },

@@ -63,11 +63,11 @@ export const PIECE_LABEL_ZH: Record<Piece, string> = {
   [Piece.Soldier]: "兵",
 };
 
-/** 魏 / 蜀 / 吴 */
+/** Rome / Carthage / Macedon short marks on soldiers */
 export const SEAT_LABEL_ZH: Record<Seat, string> = {
-  0: "魏",
-  1: "蜀",
-  2: "吴",
+  0: "R",
+  1: "C",
+  2: "M",
 };
 
 /** Spec §6.1: 魏红 · 蜀绿 · 吴蓝 */

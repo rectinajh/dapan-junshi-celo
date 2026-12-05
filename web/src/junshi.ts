@@ -18,11 +18,11 @@ import {
 
 export { SEAT_NAME, campStrength }
 
-/** 三位军师人设：同一套规则，不同性格 → 不同选择与口吻 */
+/** Three counselors — same rules, different temperaments */
 export const PERSONA: Record<Seat, { name: string; style: string; caution: number; aggression: number }> = {
-  0: { name: '仲达', style: '司马懿式：隐忍谨慎，后发制人，话少而冷', caution: 1.4, aggression: 0.85 },
-  1: { name: '孔明', style: '诸葛亮式：谋定后动，以正合以奇胜，语气从容', caution: 1.1, aggression: 1 },
-  2: { name: '公瑾', style: '周瑜式：锐进好攻，喜火攻奇袭，语带傲气', caution: 0.75, aggression: 1.3 },
+  0: { name: 'Scipio', style: 'Scipio Africanus: patient, counters late, few cold words', caution: 1.4, aggression: 0.85 },
+  1: { name: 'Hannibal', style: 'Hannibal Barca: bold gambits, alpine daring, proud tone', caution: 0.75, aggression: 1.3 },
+  2: { name: 'Antipater', style: 'Antipater: alliance-minded, calculated, rarely rushes', caution: 1.1, aggression: 1 },
 }
 
 export function junshiTag(seat: Seat) {
@@ -64,21 +64,21 @@ export type DiplomacyStance = {
  */
 export function diplomacyStance(board: BoardState, seat: Seat, d?: DiploState): DiplomacyStance {
   const others = aliveSeats(board).filter((i) => i !== seat)
-  if (others.length === 0) return { focus: seat, allyish: seat, label: '只余本营' }
+  if (others.length === 0) return { focus: seat, allyish: seat, label: 'only our camp left' }
   if (others.length === 1) {
     const only = others[0]!
-    return { focus: only, allyish: only, label: `只剩对阵${SEAT_NAME[only]}，全力灭国` }
+    return { focus: only, allyish: only, label: `duel vs ${SEAT_NAME[only]} — finish them` }
   }
   const ally = d ? allyOf(d, seat) : null
   if (ally != null && others.includes(ally)) {
     const focus = others.find((i) => i !== ally)!
-    return { focus, allyish: ally, label: `与${SEAT_NAME[ally]}有盟，共击${SEAT_NAME[focus]}` }
+    return { focus, allyish: ally, label: `allied with ${SEAT_NAME[ally]} against ${SEAT_NAME[focus]}` }
   }
   const str = campStrength(board)
   const [a, b] = others as [Seat, Seat]
   const focus = str[a] >= str[b] ? a : b
   const allyish = focus === a ? b : a
-  return { focus, allyish, label: `${SEAT_NAME[focus]}偏强 · 暂联${SEAT_NAME[allyish]}压强` }
+  return { focus, allyish, label: `${SEAT_NAME[focus]} leads · lean on ${SEAT_NAME[allyish]}` }
 }
 
 export type Candidate = {
@@ -167,18 +167,18 @@ function describeMove(
   hanging: boolean,
   dip: DiplomacyStance,
 ) {
-  const lab = sanrenPieceLabel(board.cells[m.from.x].piece, seat) || '子'
+  const lab = sanrenPieceLabel(board.cells[m.from.x].piece, seat) || 'piece'
   const cap = board.cells[m.to.x]
   const parts: string[] = []
-  if (m.capture === Piece.General && cap.seat != null) parts.push(`${lab}吃${SEAT_NAME[cap.seat as Seat]}将，灭其国`)
+  if (m.capture === Piece.General && cap.seat != null) parts.push(`${lab} takes ${SEAT_NAME[cap.seat as Seat]} general — camp out`)
   else if (m.capture && cap.seat != null) {
     const whom = SEAT_NAME[cap.seat as Seat]
-    parts.push(`${lab}吃${whom}${sanrenPieceLabel(m.capture, cap.seat) || '子'}`)
-    if (cap.seat === dip.focus) parts.push('打强营')
-  } else parts.push(`${lab}调位`)
-  if (givesCheck.length) parts.push(`将${givesCheck.map((s) => SEAT_NAME[s]).join('、')}军`)
-  if (hanging) parts.push('落点有险')
-  return parts.join('，')
+    parts.push(`${lab} takes ${whom} ${sanrenPieceLabel(m.capture, cap.seat) || 'piece'}`)
+    if (cap.seat === dip.focus) parts.push('strike the strong')
+  } else parts.push(`${lab} repositions`)
+  if (givesCheck.length) parts.push(`checks ${givesCheck.map((s) => SEAT_NAME[s]).join(', ')}`)
+  if (hanging) parts.push('landing is hot')
+  return parts.join('; ')
 }
 
 /** 本地兜底：取候选第一。 */
@@ -195,37 +195,41 @@ export function explainMove(
   d?: DiploState,
   speaker?: string,
 ) {
-  const fromLab = sanrenPieceLabel(board.cells[move.from.x].piece, seat) || '子'
-  const who = speaker ?? `【${junshiTag(seat)}】`
+  const fromLab = sanrenPieceLabel(board.cells[move.from.x].piece, seat) || 'piece'
+  const who = speaker ?? `[${junshiTag(seat)}] `
   const dip = diplomacyStance(board, seat, d)
-  const stance = `（${dip.label}）`
+  const stance = `(${dip.label})`
   if (captured === Piece.General) {
     const preySeat = board.cells[move.to.x].seat
-    const prey = preySeat != null ? SEAT_NAME[preySeat as Seat] : '对方'
-    return `${who}${fromLab}灭${prey}将——一营出局。${stance}`
+    const prey = preySeat != null ? SEAT_NAME[preySeat as Seat] : 'the foe'
+    return `${who}${fromLab} eliminates ${prey}'s general — camp out. ${stance}`
   }
   if (captured && captured !== Piece.Empty) {
     const preySeat = board.cells[move.to.x].seat
-    const prey = sanrenPieceLabel(captured, preySeat ?? 0) || '子'
-    const whom = preySeat != null ? SEAT_NAME[preySeat as Seat] : '对方'
+    const prey = sanrenPieceLabel(captured, preySeat ?? 0) || 'piece'
+    const whom = preySeat != null ? SEAT_NAME[preySeat as Seat] : 'the foe'
     const why =
-      preySeat === dip.focus ? `先削${whom}这个强营` : preySeat === dip.allyish ? `顺手拿${whom}的实利` : '先拿实惠'
-    return `${who}${fromLab}吃${whom}${prey}——${why}。${stance}`
+      preySeat === dip.focus
+        ? `cut into strong ${whom}`
+        : preySeat === dip.allyish
+          ? `take material from ${whom}`
+          : 'take the gift'
+    return `${who}${fromLab} takes ${whom} ${prey} — ${why}. ${stance}`
   }
-  return `${who}${fromLab}调位，继续盯${SEAT_NAME[dip.focus]}。${stance}`
+  return `${who}${fromLab} repositions, still watching ${SEAT_NAME[dip.focus]}. ${stance}`
 }
 
 /** 合纵参谋：给玩家读盘 + 候选 2～3 着。 */
 export function askJunshiAdvice(board: BoardState, seat: Seat, moves: LegalMove[], d?: DiploState) {
-  if (!moves.length) return `【参谋】这手没有合法着，可能已被将死或困毙。`
+  if (!moves.length) return `[Staff] No legal moves — checkmate or stalemate.`
   const dip = diplomacyStance(board, seat, d)
   const str = campStrength(board)
   const cands = rankCandidates(board, seat, moves, d, 3)
   const power = aliveSeats(board)
-    .map((i) => `${SEAT_NAME[i]}${Math.round(str[i] / 100)}`)
-    .join('/')
-  const list = cands.map((c, i) => `${i + 1}. ${c.desc}`).join('；')
-  return `【参谋】子力 ${power}。方针：${dip.label}。可选：${list}`
+    .map((i) => `${SEAT_NAME[i]} ${Math.round(str[i] / 100)}`)
+    .join(' / ')
+  const list = cands.map((c, i) => `${i + 1}. ${c.desc}`).join('; ')
+  return `[Staff] Power ${power}. Plan: ${dip.label}. Options: ${list}`
 }
 
 export type BalanceRow = { seat: Seat; value: number; pct: number; ally: Seat | null }
@@ -242,19 +246,19 @@ export function balanceRows(board: BoardState, d?: DiploState): BalanceRow[] {
   }))
 }
 
-/** 终局「小三国志」叙事。 */
+/** Endgame chronicle for the report card. */
 export function endgameChronicle(board: BoardState, humanSeat: Seat | null, winnerSeat: Seat | null, d?: DiploState) {
   const elim = board.eliminated
     .map((e, i) => (e ? SEAT_NAME[i as Seat] : null))
     .filter(Boolean)
   const line1 =
     winnerSeat == null
-      ? `战至第 ${board.ply} 手，三家仍在角力。`
+      ? `After ${board.ply} plies, three camps still contend.`
       : humanSeat != null && winnerSeat === humanSeat
-        ? `你坐镇${SEAT_NAME[humanSeat]}营，一统天下。`
-        : `${junshiTag(winnerSeat)}胜出${humanSeat != null ? `；你坐镇${SEAT_NAME[humanSeat]}` : ''}。`
-  const line2 = elim.length ? `${elim.join('、')}已出局。` : ''
+        ? `You sat ${SEAT_NAME[humanSeat]} and won the table.`
+        : `${junshiTag(winnerSeat)} prevails${humanSeat != null ? `; you sat ${SEAT_NAME[humanSeat]}` : ''}.`
+  const line2 = elim.length ? ` Out: ${elim.join(', ')}.` : ''
   const big = (d?.chronicle ?? []).filter((e) => e.kind === 'betray' || e.kind === 'coalition' || e.kind === 'ally')
-  const line3 = big.length ? `外交大事：${big.map((e) => e.text).slice(-3).join('；')}。` : ''
+  const line3 = big.length ? ` Diplomacy: ${big.map((e) => e.text).slice(-3).join('; ')}.` : ''
   return `${line1}${line2}${line3}`
 }

@@ -54,25 +54,27 @@ function send(res, code, obj) {
 const clip = (s, n) => String(s ?? '').replace(/\s+/g, ' ').slice(0, n)
 
 function buildMessages(p) {
-  const persona = clip(p.persona, 80)
-  const camp = clip(p.camp, 4)
+  const persona = clip(p.persona, 120)
+  const camp = clip(p.camp, 12)
   const sys =
-    `你是三人象棋「大盘灭国」里${camp}营的军师，人设：${persona}。` +
-    `三人局的精髓是合纵连横：打强不急灭弱、结盟会到期、强者会被围。` +
-    `你只能从给定候选着里选一手（用序号），并用一句不超过 40 字的中文台词说明意图，符合人设，口吻像三国谋士，不要解释规则。` +
-    `只输出 JSON：{"pick":序号,"line":"台词"}。`
+    `You are the war counselor for ${camp} in a three-camp Mediterranean board game (Rome / Carthage / Macedon). Persona: ${persona}. ` +
+    `Balance of power: strike the strong, do not rush to finish the weak; pacts expire; leaders get piled on. ` +
+    `Pick exactly one candidate by index and write one English line (≤ 18 words) in character — classical Mediterranean tone, no rule lectures. ` +
+    `Output JSON only: {"pick":index,"line":"..."}`
   const lines = [
-    `局势天平（子力）：${clip(p.power, 60)}`,
-    `当前方针：${clip(p.stance, 60)}`,
-    `盟约：${clip(p.alliances || '无', 80)}`,
+    `Material balance: ${clip(p.power, 80)}`,
+    `Stance: ${clip(p.stance, 80)}`,
+    `Pacts: ${clip(p.alliances || 'none', 100)}`,
   ]
   if (p.mode === 'reply') {
-    lines.push(`事件：${clip(p.event, 80)}。你的决定已定为「${p.decision === 'accept' ? '应允' : '回绝'}」，写一句回书。pick 填 0。`)
+    lines.push(
+      `Event: ${clip(p.event, 100)}. Your decision is fixed as "${p.decision === 'accept' ? 'accept' : 'refuse'}". Write one reply line. pick=0.`,
+    )
   } else if (p.mode === 'betray') {
-    lines.push(`事件：${clip(p.event, 80)}。你决定背盟，写一句檄文。pick 填 0。`)
+    lines.push(`Event: ${clip(p.event, 100)}. You break the pact — write one proclamation. pick=0.`)
   } else {
     const cands = Array.isArray(p.candidates) ? p.candidates.slice(0, 3) : []
-    cands.forEach((c, i) => lines.push(`候选${i}：${clip(c, 50)}`))
+    cands.forEach((c, i) => lines.push(`Candidate ${i}: ${clip(c, 70)}`))
   }
   return [
     { role: 'system', content: sys },
