@@ -13,7 +13,15 @@
 
 已写入本地 `.env` 与服务器 `hire.env`（`attributionTagPresent=true`）。
 
-下一步还缺：`PRIVATE_KEY`（注册 8004 / 打标交易）、`X402_PAYTO`（收银地址，可与 agent 钱包相同）。
+**第 2 步已完成：** ERC-8004 `agentId=10267`；PayTo=agent 钱包；打标 tip 已发。
+
+| | |
+|--|--|
+| Agent wallet / PayTo | `0xB675d67909185f5E983EC51b2AED14667eA31b33` |
+| Register tx | https://celoscan.io/tx/0x3b152620427ea040d299deb3780b76f7ed063cca5f31fab2214285a346dcea3c |
+| Tagged tip | https://celoscan.io/tx/0xcf9b433253b79f2405d6eec71d21eec836600b04c9d2e2e8eaef94c827351517 |
+
+下一步：Altana session + Self；再用**独立钱包**付一笔雇佣（勿自转）。
 
 ## 2. ERC-8004 注册
 

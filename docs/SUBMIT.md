@@ -14,9 +14,9 @@
 | Evidence | Value |
 |----------|-------|
 | Attribution tag | `celo_a7a9f0d41fd3` |
-| x402 PayTo | _0x…_ |
-| ERC-8004 agentId | _after register_ |
-| 8004scan | https://8004scan.io/… |
+| x402 PayTo | `0xB675d67909185f5E983EC51b2AED14667eA31b33` |
+| ERC-8004 agentId | `10267` |
+| 8004scan | https://www.8004scan.io/agents/eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432:10267 |
 | Self Agent ID | _after verify_ |
 | Altana wallet | _0x…_ |
 | Session limits | cap=… / allowlist=… / expiry=… |
@@ -65,3 +65,10 @@
 - [ ] Mainnet activity carries tag  
 - [ ] README old/new boundary clear  
 - [ ] Independent user is not self-transfer  
+
+
+## On-chain proofs so far
+
+| Register 8004 | https://celoscan.io/tx/0x3b152620427ea040d299deb3780b76f7ed063cca5f31fab2214285a346dcea3c |
+| Tagged tip (tag wiring) | https://celoscan.io/tx/0xcf9b433253b79f2405d6eec71d21eec836600b04c9d2e2e8eaef94c827351517 |
+| Agent wallet | `0xB675d67909185f5E983EC51b2AED14667eA31b33` |
