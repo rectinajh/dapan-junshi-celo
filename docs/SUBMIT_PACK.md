@@ -7,7 +7,7 @@
 | # | 项 | 谁做 | 说明 |
 |---|----|------|------|
 | 1 | 公开仓 / 独立雇佣 / 英文视频 | **Done** | hire https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c · demo.mp4 |
-| 2 | **`loops project create --confirm`** | 人 | 下方命令先出 draft；确认后再加 `--confirm`。 |
+| 2 | **`loops project create --confirm`** | **Done** | projectId `98092646-0116-52e5-bb2d-f8a71eb0017f` |
 
 可选（不挡主赛道 Altana）：Agent Vault 登录截图；Self Protocol 真挂载（现用 `SELF_VERIFIED=1` 闸门）。
 

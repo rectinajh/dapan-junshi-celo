@@ -13,9 +13,9 @@
 | 7 英文 walkthrough | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
 | 8 公开仓 push | https://github.com/rectinajh/dapan-junshi-celo |
 
-## 还差
+## 提交
 
-按 [`SUBMIT_PACK.md`](./SUBMIT_PACK.md) 跑 `loops project create`（先看 draft，你确认后再加 `--confirm`）。
+- [x] `loops project create --confirm` · projectId `98092646-0116-52e5-bb2d-f8a71eb0017f` · tag `celo_a7a9f0d41fd3`
 
 ## 可选
 

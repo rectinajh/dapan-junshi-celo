@@ -91,7 +91,7 @@
 - [x] README background / problem / solution clear  
 - [x] Independent hire tx (USDT; not self-transfer) — `0x88b14f9d…`  
 - [x] Walkthrough video (EN UI + US male VO)  
-- [ ] `loops project create` draft OK → `--confirm`  
+- [x] `loops project create --confirm` · projectId `98092646-0116-52e5-bb2d-f8a71eb0017f`
 - 完整步骤见 [`SUBMIT_PACK.md`](./SUBMIT_PACK.md) · [`HUMAN_STEPS.md`](./HUMAN_STEPS.md)  
 
 ## On-chain proofs
