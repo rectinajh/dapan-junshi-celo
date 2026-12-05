@@ -170,7 +170,7 @@ function describeMove(
   const lab = sanrenPieceLabel(board.cells[m.from.x].piece, seat) || 'piece'
   const cap = board.cells[m.to.x]
   const parts: string[] = []
-  if (m.capture === Piece.General && cap.seat != null) parts.push(`${lab} takes ${SEAT_NAME[cap.seat as Seat]} general — camp out`)
+  if (m.capture === Piece.General && cap.seat != null) parts.push(`${lab} takes ${SEAT_NAME[cap.seat as Seat]} king — house falls`)
   else if (m.capture && cap.seat != null) {
     const whom = SEAT_NAME[cap.seat as Seat]
     parts.push(`${lab} takes ${whom} ${sanrenPieceLabel(m.capture, cap.seat) || 'piece'}`)
@@ -202,7 +202,7 @@ export function explainMove(
   if (captured === Piece.General) {
     const preySeat = board.cells[move.to.x].seat
     const prey = preySeat != null ? SEAT_NAME[preySeat as Seat] : 'the foe'
-    return `${who}${fromLab} eliminates ${prey}'s general — camp out. ${stance}`
+    return `${who}${fromLab} takes ${prey}'s king — house falls. ${stance}`
   }
   if (captured && captured !== Piece.Empty) {
     const preySeat = board.cells[move.to.x].seat

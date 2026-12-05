@@ -19,7 +19,7 @@ import { BoardFace } from './BoardFace'
 
 /** Stark grey / Lannister gold-ink / Targaryen green-fire */
 const SEAT_INK = ['#c22a2f', '#1e2422', '#1f8a4c']
-const FACE = 'Kaiti SC, STKaiti, KaiTi, Songti SC, Noto Serif SC, PingFang SC, sans-serif'
+const FACE = 'Georgia, "Times New Roman", "Noto Serif", serif'
 const PIECE_R_BASE = OPT_PIECE_R * 1.08
 
 type Props = {

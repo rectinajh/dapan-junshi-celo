@@ -1,6 +1,6 @@
 # Play · Counselor's Table (Celo)
 
-Ice & Fire–inspired three-house table: **Stark · Lannister · Targaryen**. Fan homage; not affiliated with GRRM / HBO.
+**Three-sided chess** (letters **K R N B G C P**) with an Ice & Fire house skin: **Stark · Lannister · Targaryen**. Fan homage; not affiliated with GRRM / HBO.
 
 ## Core loop
 

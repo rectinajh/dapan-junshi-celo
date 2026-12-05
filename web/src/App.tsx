@@ -533,7 +533,7 @@ export default function App() {
             <h2>Hire a counselor (Celo)</h2>
             <p className="muted">
               The board stays off-chain; chain only does <strong>ERC-8004 identity</strong>, a <strong>tagged hire fee</strong>, and <strong>Altana limits</strong>.
-              Unverified counselors cannot charge. Moves stay inside legalMoves.
+              Unverified counselors cannot charge. Three-sided chess — pieces read as K/R/N/B/G/C/P; moves stay inside legalMoves.
             </p>
             <div className="hire-box">
               <div className="muted small">

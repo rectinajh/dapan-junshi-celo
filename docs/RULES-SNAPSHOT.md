@@ -1,7 +1,8 @@
-# 棋规快照说明
+# Rules snapshot
 
-本仓 `web/src/lib/rules` 与 `web/vendor/rules` 镜像自母项目 `@sanguo/rules`（三人圆盘合法着 / 灭国）。
+`web/src/lib/rules` is a three-sided circular-board legal-move engine (eliminate a house by taking its **king**).
 
-- **权威：** 投稿演示为单机；生产好友房仍以母项目 Go `server/internal/rules` 为准。  
-- **本仓不改棋规**；只加收银与身份闸门。  
-- 计分与黑客松新代码边界见根 `README.md`「旧有 / 本次新做」。
+- **Player-facing vocabulary:** international chess letters — **K R N B G C P** (King, Rook, Knight, Bishop-role, Guard, Cannon, Pawn).  
+- **Not FIDE:** this is three-player elimination on a circular map; Cannon is a fairy piece.  
+- **Authority:** this demo is offline; production friend rooms still use the parent Go rules package.  
+- This strip does **not** invent new movement rules — only cashier / identity / skin.

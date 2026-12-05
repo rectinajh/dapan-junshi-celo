@@ -2,14 +2,14 @@
 
 > Submission for [Agents Open for Business](https://www.loops.house/agents-open-for-business) · **Altana Smart Agentic Wallets** (primary) + **Self Agent ID** + light Agent Vault login
 
-**One-liner:** The board stays **off-chain**. On **Celo mainnet** we only wire an **ERC-8004** counselor identity, a **tagged hire payment**, and an **Altana session** (spend cap / allowlist / expiry / revoke). A real user hires a Self-verified counselor to sit the other camps; the agent collects the fee and may pay its own inference inside the session — it cannot drain the treasury.
+**One-liner:** The board stays **off-chain**. On **Celo mainnet** we only wire an **ERC-8004** counselor identity, a **tagged hire payment**, and an **Altana session** (spend cap / allowlist / expiry / revoke). A real user hires a Self-verified counselor to sit the other houses at a **three-sided chess** table; the agent collects the fee and may pay its own inference inside the session — it cannot drain the treasury.
 
 | | |
 |---|---|
 | Form | Website + tiny hire / LLM proxies + on-chain identity & cashier scripts |
 | Tracks | **Altana** · **Self Agent ID** · (optional) Agent Vault login |
 | Theme | **A Song of Ice and Fire–inspired** three-house struggle — **Stark · Lannister · Targaryen** (fan homage; not affiliated with GRRM / HBO) |
-| Rules base | Three-player circular board from our open-source Xiangqi engine; client does not invent rules |
+| Game | **Three-sided chess** with familiar piece letters (**K R N B G C P**) on a circular board |
 | What's new here | Hire gate, ERC-8004, Self gate, Altana session, attribution tags |
 | Repo | https://github.com/rectinajh/dapan-junshi-celo |
 | Chain | **Celo mainnet only** (for scoring) |
@@ -28,9 +28,25 @@ node ../server/junshi-proxy.mjs
 node ../server/hire-proxy.mjs
 ```
 
-## Story (why this setting)
+## Three-sided chess (how to read the board)
 
-Three great houses share one table. Pacts form against whoever is strongest; allies flip when you grow too powerful — the same **balance-of-power** logic as Westerosi intrigue, easy for anyone who knows the books or show.
+Think **international chess roles**, not Chinese characters on the pieces:
+
+| Letter | Role | Familiar parallel |
+|--------|------|-------------------|
+| **K** | King | Lose your king → your house is out |
+| **R** | Rook | Long-range file/rank slider |
+| **N** | Knight | Leaper |
+| **B** | Bishop-role | Diagonal-style defender |
+| **G** | Guard | Palace advisor (short-range) |
+| **C** | Cannon | Fairy piece — needs a screen to capture |
+| **P** | Pawn | Foot soldier |
+
+Three houses sit around one circular table. Capture a house’s **king** and that house is eliminated. Movement is enforced by a shared legal-move engine (agents may only pick from `legalMoves`). Full FIDE two-player chess this is **not** — it is three-player elimination chess with chess-native vocabulary so Western judges can read the board in seconds.
+
+## Story
+
+Three great houses share one table. Pacts form against whoever is strongest; allies flip when you grow too powerful — Westerosi balance-of-power intrigue on a chess board.
 
 | House | Counselor | Temperament |
 |-------|-----------|-------------|
@@ -45,7 +61,7 @@ Two AI counselors play the other houses from **legal moves only**. They coalitio
 1. Counselor registered on Celo with ERC-8004 (+ Self recommended)  
 2. Owner grants an Altana session key (cap / allowlist / expiry; revocable)  
 3. An **independent wallet** pays a tagged hire fee → unlocks **Start sitting**  
-4. Off-chain game: you move; counselors reply inside `legalMoves`  
+4. Off-chain three-sided chess: you move; counselors reply inside `legalMoves`  
 5. Counselor may pay inference via x402 **inside** the session cap  
 
 ## Architecture
@@ -63,11 +79,11 @@ Owner ──Altana grantSession(cap, allowlist, expiry)──► counselor
 
 | Already existed | New in this repo |
 |-----------------|------------------|
-| Three-camp circular rules, legal moves, elimination | Counselor ERC-8004 + Self hire gate |
+| Three-camp circular legal-move engine | Counselor ERC-8004 + Self hire gate |
 | Sitting UI + LLM pick/line | Tagged hire / x402 cashier |
 | Local / proxy inference fallback | Altana session limits + revoke story |
 | Static hosting | Attribution-tag wiring + evidence pack |
-| Prior skins (Three Kingdoms / Mediterranean) | **Stark / Lannister / Targaryen** fan homage |
+| Prior skins / Chinese piece glyphs | **Ice & Fire houses** + **K/R/N/B/G/C/P** chess letters |
 
 ## Compliance
 

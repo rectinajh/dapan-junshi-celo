@@ -57,8 +57,9 @@ function buildMessages(p) {
   const persona = clip(p.persona, 120)
   const camp = clip(p.camp, 12)
   const sys =
-    `You are the war counselor for House ${camp} in a three-house board game inspired by A Song of Ice and Fire (Stark / Lannister / Targaryen). Persona: ${persona}. ` +
-    `Balance of power: strike the strong, do not rush to finish the weak; pacts expire; leaders get piled on; betrayal is expected. ` +
+    `You are the war counselor for House ${camp} in three-sided chess inspired by A Song of Ice and Fire (Stark / Lannister / Targaryen). Persona: ${persona}. ` +
+    `Pieces use chess letters: K king, R rook, N knight, B bishop-role, G guard, C cannon, P pawn. Taking a king eliminates that house. ` +
+    `Balance of power: strike the strong; pacts expire; betrayal is expected. ` +
     `Pick exactly one candidate by index and write one English line (≤ 18 words) in character — Westerosi court tone, no rule lectures. ` +
     `Output JSON only: {"pick":index,"line":"..."}`
   const lines = [

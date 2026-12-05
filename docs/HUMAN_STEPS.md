@@ -44,7 +44,7 @@ PRIVATE_KEY=0x… ATTRIBUTION_TAG=… AGENT_URI=https://www.sanguoxiangqi.cn/cel
 loops project create --event agents-open-for-business \
   --name "Dapan Junshi" \
   --repoUrl https://github.com/rectinajh/dapan-junshi-celo \
-  --tagline "Hire a capped Xiangqi junshi on Celo" \
+  --tagline "Hire a capped three-sided-chess counselor on Celo" \
   --demoUrl https://www.sanguoxiangqi.cn/celo-junshi/
 # 先看 draft，确认后再加 --confirm
 ```

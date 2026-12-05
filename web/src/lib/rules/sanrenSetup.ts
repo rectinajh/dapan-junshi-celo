@@ -35,29 +35,27 @@ export function initialSanrenPieces(map: SanrenMap = SANREN_MAP): MapPiece[] {
   return out;
 }
 
-/** Match reference SanrenBoard: seat0 帅/魏, seat1 将/蜀, seat2 王/吴 */
-const GENERAL_ZH = ["帅", "将", "王"];
-const SOLDIER_ZH = ["S", "L", "T"];
-const OTHER_ZH: Partial<Record<Piece, string>> = {
-  [Piece.Advisor]: "士",
-  [Piece.Elephant]: "象",
-  [Piece.Horse]: "马",
-  [Piece.Chariot]: "车",
-  [Piece.Cannon]: "炮",
+/** International chess-style face letters (house badge via sanrenCampBadge). */
+const HOUSE = ["S", "L", "T"];
+const OTHER: Partial<Record<Piece, string>> = {
+  [Piece.General]: "K",
+  [Piece.Advisor]: "G",
+  [Piece.Elephant]: "B",
+  [Piece.Horse]: "N",
+  [Piece.Chariot]: "R",
+  [Piece.Cannon]: "C",
+  [Piece.Soldier]: "P",
 };
 
-export function sanrenPieceLabel(piece: Piece, seat: number): string {
+export function sanrenPieceLabel(piece: Piece, _seat: number): string {
   const p = Number(piece) as Piece;
-  const s = Number(seat);
-  if (p === Piece.General) return GENERAL_ZH[s] ?? "";
-  if (p === Piece.Soldier) return SOLDIER_ZH[s] ?? "";
-  return OTHER_ZH[p] ?? "";
+  return OTHER[p] ?? "";
 }
 
-/** 色弱角标：车马炮士象右下「魏/蜀/吴」。将、兵面字已含阵营，返回空。 */
+/** House badge S/L/T on non-pawn pieces for color-blind clarity. */
 export function sanrenCampBadge(piece: Piece, seat: number): string {
-  const camp = SOLDIER_ZH[Number(seat)] ?? "";
+  const camp = HOUSE[Number(seat)] ?? "";
   if (!camp) return "";
-  if (sanrenPieceLabel(piece, seat) === camp) return "";
+  if (Number(piece) === Piece.Soldier) return "";
   return camp;
 }

@@ -37,9 +37,9 @@
 
 **Title:** Counselor's Table — hire a capped Westerosi war agent on Celo  
 
-**One-liner:** Off-chain three-house board inspired by A Song of Ice and Fire (Stark / Lannister / Targaryen); on Celo the counselor has ERC-8004 (+ Self), collects a tagged hire fee over x402, and spends only inside an Altana session (cap, allowlist, expiry, revocable).  
+**One-liner:** Off-chain three-sided chess (K/R/N/B/G/C/P) with an Ice & Fire house skin (Stark / Lannister / Targaryen); on Celo the counselor has ERC-8004 (+ Self), collects a tagged hire fee over x402, and spends only inside an Altana session (cap, allowlist, expiry, revocable).  
 
-**What's new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke, Ice & Fire–readable diplomacy skin. Board rules come from our existing open-source three-camp engine.  
+**What's new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke, chess-letter piece UI + Ice & Fire diplomacy skin.  
 
 **Tracks:** Altana (primary), Self Agent ID, Agent Vault login demo.  
 

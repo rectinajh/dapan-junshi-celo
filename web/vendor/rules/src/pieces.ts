@@ -1,13 +1,13 @@
-/** Piece types for simplified 3-player xiangqi (Sanren). */
+/** Piece types for three-sided chess (circular board; engine from Sanren). */
 export enum Piece {
   Empty = 0,
-  General = 1, // 将/帅/王
-  Advisor = 2, // 士
-  Elephant = 3, // 象
-  Horse = 4, // 马
-  Chariot = 5, // 车
-  Cannon = 6, // 炮
-  Soldier = 7, // 兵/卒/勇
+  General = 1, // King
+  Advisor = 2, // Guard
+  Elephant = 3, // Bishop-role
+  Horse = 4, // Knight
+  Chariot = 5, // Rook
+  Cannon = 6, // Cannon (fairy)
+  Soldier = 7, // Pawn
 }
 
 /** Seat: 0=魏 Wei, 1=蜀 Shu, 2=吴 Wu */
@@ -51,16 +51,16 @@ export const PIECE_POINTS: Record<Piece, number> = {
   [Piece.Soldier]: 10,
 };
 
-/** Generic piece glyph (faction-specific overrides via sanrenPieceLabel). */
+/** Display glyphs — international chess vocabulary. */
 export const PIECE_LABEL_ZH: Record<Piece, string> = {
   [Piece.Empty]: "",
-  [Piece.General]: "将",
-  [Piece.Advisor]: "士",
-  [Piece.Elephant]: "象",
-  [Piece.Horse]: "马",
-  [Piece.Chariot]: "车",
-  [Piece.Cannon]: "炮",
-  [Piece.Soldier]: "兵",
+  [Piece.General]: "K",
+  [Piece.Advisor]: "G",
+  [Piece.Elephant]: "B",
+  [Piece.Horse]: "N",
+  [Piece.Chariot]: "R",
+  [Piece.Cannon]: "C",
+  [Piece.Soldier]: "P",
 };
 
 /** Stark / Lannister / Targaryen short marks */
