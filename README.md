@@ -11,17 +11,17 @@
 | Theme | Ice & Fire houses · **Stark · Lannister · Targaryen** (fan homage) |
 | Board | Off-chain three-sided chess (letters **K R N B G C P**) |
 
-## Background
+## Story
 
-Three-house elimination chess is fun to play, painful to settle: who paid the table stake, who hired the AI counselor, and who gets paid when a house falls? Agents that “sit” for you also need to spend on inference — without a blank cheque on the owner’s wallet.
+Three houses share one table — **Stark, Lannister, Targaryen**. The board is three-sided chess (pieces read **K / R / N / B / G / C / P**): hire a counselor, send envoys, watch alliances flip. Fun stays in the browser; **money, identity, and spend limits** live on **Celo mainnet**.
 
-This strip keeps the **board off-chain** and puts only **money + identity + spend limits** on Celo.
+Judge-facing copy: [`docs/SUBMISSION_COPY.md`](docs/SUBMISSION_COPY.md).
 
 ## Problem
 
-1. **Table fees without escrow** → endgame arguments (“pay me”) instead of automatic payout when a house is eliminated / someone resigns.  
-2. **Paid counselors without bounds** → hire fee, inference cost, and identity are unclear; a runaway agent can drain funds.  
-3. **Judges need tagged mainnet proof** → independent hire, searchable agent id, revocable session.
+1. **Who gets paid when a house falls?** → endgame “pay me” fights without escrow.  
+2. **How hire an AI counselor without a blank cheque?** → unclear fees + unbounded inference spend.  
+3. **How do judges verify mainnet work?** → need tagged txs, searchable agent id, revocable sessions.
 
 ## How we solve it
 
