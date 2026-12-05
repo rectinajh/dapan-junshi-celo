@@ -26,7 +26,8 @@
 | Escrow auto settle | https://celoscan.io/tx/0x622a19f8142b21f48f78374a26423d810681e578be5b6a0859e9d9b791fb35cc |
 | Escrow over-limit approve | https://celoscan.io/tx/0x8c3b29373d47b2712fafeb8e2edd0987b8262a35f9bd3b7fb7825ae3136dfdb6 |
 | Inference tip | https://celoscan.io/tx/0x7a93211f7a1f95a7e0991e1757d6c564dc4bf444657e56671ab754484c28eb6a |
-| Independent hire tx | **待填** — 非 PayTo 钱包（如 `0x2467…dcdA7`）+ **0.01 USDT** → Demo「Pay hire with wallet」 |
+| Independent hire tx | https://celoscan.io/tx/0xde40440f16b1060a170de14a0a036ca168ff846d6636f31d7cd20bc6bd9e2b8f |
+| Independent user note | From `0x2467…dcdA7` → PayTo via tagged 0.01 USDT (not self-transfer) |
 | Independent user note | Non-team wallet; not self-transfer |
 | Demo URL | https://www.sanguoxiangqi.cn/celo-junshi/ |
 | Walkthrough video | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
