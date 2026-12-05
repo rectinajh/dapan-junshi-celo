@@ -1,0 +1,14 @@
+{
+  "kind": "independent-hire",
+  "chainId": 42220,
+  "payer": "0x2467cCc560323C3aF7CC91a17ee9CFF6500dcdA7",
+  "payTo": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "token": "USDT",
+  "tokenAddress": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+  "amount": "0.01",
+  "attributionTag": "celo_a7a9f0d41fd3",
+  "txHash": "0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c",
+  "celoscan": "https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c",
+  "earlierAttempt": "0xde40440f16b1060a170de14a0a036ca168ff846d6636f31d7cd20bc6bd9e2b8f",
+  "note": "Non-team wallet; tagged USDT transfer unlocked Start sitting on Counselor's Table demo."
+}

@@ -6,9 +6,8 @@
 
 | # | 项 | 谁做 | 说明 |
 |---|----|------|------|
-| 1 | **公开仓同步** | 人 | 本地 `main` 相对 origin 有大量未提交改动（DeskEscrow / hire UI / evidence）。未 push 则评委打开空壳仓。 |
-| 2 | **独立雇佣 tx** | 人 | 用**非** `0xB675…` 钱包（如 `0x2467…dcdA7`），付 **0.01 USDT**（打标）。页面点 **Pay hire with wallet**。 |
-| 3 | **`loops project create --confirm`** | 人 | 下方命令先出 draft；确认后再加 `--confirm`。 |
+| 1 | 公开仓 / 独立雇佣 / 英文视频 | **Done** | hire https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c · demo.mp4 |
+| 2 | **`loops project create --confirm`** | 人 | 下方命令先出 draft；确认后再加 `--confirm`。 |
 
 可选（不挡主赛道 Altana）：Agent Vault 登录截图；Self Protocol 真挂载（现用 `SELF_VERIFIED=1` 闸门）。
 
@@ -80,8 +79,8 @@ loops project create --event agents-open-for-business \
   --demo-url https://www.sanguoxiangqi.cn/celo-junshi/ \
   --logo assets/cover.png \
   --video-url https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 \
-  --screenshot assets/shots/lobby.png \
-  --screenshot assets/shots/board.png \
+  --screenshot assets/shots/lobby-hired.jpg \
+  --screenshot assets/shots/board-play.jpg \
   --bounty-ids 8e75a6d8-8da4-483d-82bf-2274df0356f0 \
   --answer "Agent wallet=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
   --answer "Payout wallet on Celo=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
@@ -111,7 +110,7 @@ loops project create --event agents-open-for-business \
 | Altana grant | https://celoscan.io/tx/0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50 |
 | Altana revoke | https://celoscan.io/tx/0xc2fd0e8f95b29e0c6143fd48da0febe23bde31c6907d38f9d194c3cf5fd77084 |
 | Inference tip | https://celoscan.io/tx/0x7a93211f7a1f95a7e0991e1757d6c564dc4bf444657e56671ab754484c28eb6a |
-| **Independent hire** | **待填**（付完粘 Celoscan） |
+| **Independent hire** | https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c |
 | JSON | `docs/escrow-evidence.json` · `altana-evidence.json` · `inference-payment.json` |
 
 ## 独立雇佣操作（你截图里差这一步）

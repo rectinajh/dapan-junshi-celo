@@ -26,14 +26,14 @@
 | Escrow auto settle | https://celoscan.io/tx/0x622a19f8142b21f48f78374a26423d810681e578be5b6a0859e9d9b791fb35cc |
 | Escrow over-limit approve | https://celoscan.io/tx/0x8c3b29373d47b2712fafeb8e2edd0987b8262a35f9bd3b7fb7825ae3136dfdb6 |
 | Inference tip | https://celoscan.io/tx/0x7a93211f7a1f95a7e0991e1757d6c564dc4bf444657e56671ab754484c28eb6a |
-| Independent hire tx | https://celoscan.io/tx/0xde40440f16b1060a170de14a0a036ca168ff846d6636f31d7cd20bc6bd9e2b8f |
-| Independent user note | From `0x2467…dcdA7` → PayTo via tagged 0.01 USDT (not self-transfer) |
-| Independent user note | Non-team wallet; not self-transfer |
+| Independent hire tx | https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c |
+| Independent hire (earlier) | https://celoscan.io/tx/0xde40440f16b1060a170de14a0a036ca168ff846d6636f31d7cd20bc6bd9e2b8f |
+| Independent user note | From `0x2467…dcdA7` → PayTo · tagged **0.01 USDT** · unlocked Start sitting (not self-transfer) |
 | Demo URL | https://www.sanguoxiangqi.cn/celo-junshi/ |
 | Walkthrough video | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
 | X | https://x.com/wingoaaal (followed @Celo / @CeloDevs) |
 | Agent Vault proof | Screenshot / note (login can satisfy) |
-| Screenshots | `assets/screenshot-hire.jpg` · `assets/screenshot-board.jpg` |
+| Screenshots | `assets/shots/lobby-hired.jpg` · `assets/shots/board-play.jpg` |
 | Submit pack | [`SUBMIT_PACK.md`](./SUBMIT_PACK.md)（粘贴文案 + `loops project create`） |
 | Skill | `.claude/skills/loops-agents-open-for-business/` via `npx loopshouse add` |
 
@@ -70,6 +70,7 @@
 - [ ] Counselor attached to Self (full protocol)  
 - [x] Service gates charging (`SELF_VERIFIED`)  
 - [x] Payment via tagged stablecoin / CELO  
+- [x] Independent wallet hire on mainnet (`0x88b14f9d…`) 
 
 ### Agent Vault (light)
 - [ ] Counselor logs into the game site via Agent Vault  
@@ -85,10 +86,11 @@
 | Stablecoin Corridors | **No** | — |
 
 ## Before submit
-- [ ] Public GitHub **push** DeskEscrow + hire UI + evidence JSONs  
+- [x] Public GitHub **push** DeskEscrow + hire UI + evidence JSONs  
 - [x] Mainnet activity carries tag  
 - [x] README background / problem / solution clear  
-- [ ] Independent hire tx (USDT; not self-transfer)  
+- [x] Independent hire tx (USDT; not self-transfer) — `0x88b14f9d…`  
+- [x] Walkthrough video (EN UI + US male VO)  
 - [ ] `loops project create` draft OK → `--confirm`  
 - 完整步骤见 [`SUBMIT_PACK.md`](./SUBMIT_PACK.md) · [`HUMAN_STEPS.md`](./HUMAN_STEPS.md)  
 

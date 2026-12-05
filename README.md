@@ -6,6 +6,7 @@
 |---|---|
 | Repo | https://github.com/rectinajh/dapan-junshi-celo |
 | Demo | https://www.sanguoxiangqi.cn/celo-junshi/ |
+| Walkthrough | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
 | Chain | **Celo mainnet only** (for scoring) |
 | Theme | Ice & Fire houses · **Stark · Lannister · Targaryen** (fan homage) |
 | Board | Off-chain three-sided chess (letters **K R N B G C P**) |
@@ -48,7 +49,7 @@ Board / legalMoves stay off-chain; moves tagged you | deepseek | local
 | 1 DeskEscrow lock + auto settle + over-limit approve | **Done** (mainnet evidence) |
 | 2 Hire fee + commission on settle + searchable 8004 + move sources + inference tip | **Done** (Self = env gate; not full Self Protocol UX) |
 | Gas corridor (Textile FX) | **Deferred** — Not entering Corridors |
-| 3 Independent-wallet tagged hire (scoring) | **UI:** demo 首页 **Pay hire with wallet**（非团队钱包） |
+| 3 Independent-wallet tagged hire (scoring) | **Done** — `0x2467…` paid **0.01 tagged USDT**, unlocked **Start sitting** |
 
 ## Evidence (mainnet)
 
@@ -61,6 +62,8 @@ Board / legalMoves stay off-chain; moves tagged you | deepseek | local
 | Over-limit approve | https://celoscan.io/tx/0x8c3b29373d47b2712fafeb8e2edd0987b8262a35f9bd3b7fb7825ae3136dfdb6 |
 | Altana grant / revoke | [`docs/altana-evidence.json`](docs/altana-evidence.json) |
 | Inference tip | [`docs/inference-payment.json`](docs/inference-payment.json) |
+| **Independent hire** | https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c · payer `0x2467…dcdA7` · 0.01 USDT tagged |
+| Walkthrough video | https://www.sanguoxiangqi.cn/celo-junshi/demo.mp4 |
 | Checklist | [`docs/SUBMIT_PACK.md`](docs/SUBMIT_PACK.md) · [`docs/SUBMIT.md`](docs/SUBMIT.md) · [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md) |
 
 ## Demo & local
