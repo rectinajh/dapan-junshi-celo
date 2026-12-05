@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Counselor's Table — Paid War Agent",
-  "description": "Hire a Self-verified war counselor for a three-camp Mediterranean board game (Rome / Carthage / Macedon). Play stays off-chain; Celo handles ERC-8004 identity, tagged hire fees, and Altana session spend limits. Unverified agents cannot charge.",
+  "description": "Hire a Self-verified counselor for a three-house board game inspired by A Song of Ice and Fire (Stark / Lannister / Targaryen). Play stays off-chain; Celo handles ERC-8004 identity, tagged hire fees, and Altana session spend limits. Fan homage — not affiliated with GRRM/HBO. Unverified agents cannot charge.",
   "image": "https://www.sanguoxiangqi.cn/celo-junshi/cover.png",
   "services": [
     {

@@ -5,10 +5,8 @@ export type Scenario = {
   id: string
   title: string
   blurb: string
-  /** Spectator seat */
   viewSeat: Seat
   build: () => { board: BoardState; diplo: DiploState }
-  /** Plies after the highlight before closing the report */
   afterHighlightPlies: number
   maxPlies: number
 }
@@ -23,8 +21,8 @@ function strip(board: BoardState, seat: Seat, spots: Array<[number, number]>) {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'coalition',
-    title: 'Two counselors vs strong Carthage',
-    blurb: 'Carthage leads in material. Rome and Macedon set grudges aside and coalition against Hannibal’s camp.',
+    title: 'Two counselors vs rising Lannister',
+    blurb: 'Lannister leads in material. Stark and Targaryen set grudges aside and coalition against the golden lion.',
     viewSeat: 1,
     afterHighlightPlies: 18,
     maxPlies: 45,
@@ -45,8 +43,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'betray',
-    title: 'Carthage–Macedon pact, then the knife',
-    blurb: 'Carthage and Macedon ally against Rome; once Rome weakens and Carthage swells, Macedon flips and coalitions with Rome.',
+    title: 'Lannister–Targaryen pact, then the knife',
+    blurb: 'Lannister and Targaryen ally against Stark; once Stark weakens and Lannister swells, Targaryen flips and coalitions with the North.',
     viewSeat: 1,
     afterHighlightPlies: 9,
     maxPlies: 45,
@@ -70,7 +68,7 @@ export const SCENARIOS: Scenario[] = [
         ply: 0,
         kind: 'ally',
         seat: 2,
-        text: 'Carthage–Macedon pact vs Rome (40 plies)',
+        text: 'Lannister–Targaryen pact vs Stark (40 plies)',
       })
       return { board, diplo }
     },

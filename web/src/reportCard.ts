@@ -56,10 +56,10 @@ export function renderReport(r: ReportInput): HTMLCanvasElement {
   ctx.fillStyle = '#ffd27a'
   ctx.font = `900 72px ${FONT}`
   ctx.textAlign = 'center'
-  ctx.fillText('Mediterranean Dispatch', W / 2, 180)
+  ctx.fillText('Raven Dispatch', W / 2, 180)
   ctx.font = `600 30px ${FONT}`
   ctx.fillStyle = 'rgba(246,232,210,0.8)'
-  ctx.fillText(`Counselor's Table · balance of power  |  ${r.subtitle}`, W / 2, 240)
+  ctx.fillText(`Counselor's Table · Ice & Fire  |  ${r.subtitle}`, W / 2, 240)
 
   ctx.textAlign = 'left'
   let y = 320
@@ -134,7 +134,7 @@ export function renderReport(r: ReportInput): HTMLCanvasElement {
   ctx.textAlign = 'center'
   ctx.fillStyle = 'rgba(246,232,210,0.7)'
   ctx.font = `500 26px ${FONT}`
-  ctx.fillText('Two opinionated counselors · strike the strong · keep the weak', W / 2, H - 130)
+  ctx.fillText('Two opinionated counselors · strike the strong · expect betrayal', W / 2, H - 130)
   ctx.fillStyle = '#ffd27a'
   ctx.font = `700 28px ${FONT}`
   ctx.fillText(r.url, W / 2, H - 82)

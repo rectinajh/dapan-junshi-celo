@@ -7,7 +7,7 @@
 | Primary track | Altana Smart Agentic Wallets |
 | Also | Self Agent ID · Agent Vault (login-light) |
 | Not entering | Stablecoin Corridors |
-| Theme | Rome · Carthage · Macedon (Mediterranean counselors) |
+| Theme | Stark · Lannister · Targaryen (ASOIAF fan homage) |
 
 ## Evidence table (fill before submit)
 
@@ -35,11 +35,11 @@
 
 ## Pasteable blurb
 
-**Title:** Counselor's Table — hire a capped Mediterranean war agent on Celo  
+**Title:** Counselor's Table — hire a capped Westerosi war agent on Celo  
 
-**One-liner:** Off-chain three-camp board (Rome / Carthage / Macedon); on Celo the counselor has ERC-8004 (+ Self), collects a tagged hire fee over x402, and spends only inside an Altana session (cap, allowlist, expiry, revocable).  
+**One-liner:** Off-chain three-house board inspired by A Song of Ice and Fire (Stark / Lannister / Targaryen); on Celo the counselor has ERC-8004 (+ Self), collects a tagged hire fee over x402, and spends only inside an Altana session (cap, allowlist, expiry, revocable).  
 
-**What's new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke, English Mediterranean skin. Board rules come from our existing open-source three-camp engine.  
+**What's new (from 20 Nov):** hire gate, attribution-tagged payments, ERC-8004 registration, Self gate, Altana session/revoke, Ice & Fire–readable diplomacy skin. Board rules come from our existing open-source three-camp engine.  
 
 **Tracks:** Altana (primary), Self Agent ID, Agent Vault login demo.  
 

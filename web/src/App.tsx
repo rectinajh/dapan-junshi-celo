@@ -59,7 +59,7 @@ const ONBOARD_KEY = 'junshi.onboarded.celo.v1'
 
 const ONBOARD_STEPS = [
   { title: 'You move first', body: 'Your camp is at the bottom. Green-ringed pieces can move — tap one, then a pink square.' },
-  { title: 'Two counselors opposite', body: 'Rome·Scipio is patient; Carthage·Hannibal strikes hard; Macedon·Antipater deals in pacts. They move alone — and may betray you.' },
+  { title: 'Two counselors opposite', body: 'Stark·Jon is honor-bound; Lannister·Tyrion deals in pacts; Targaryen·Daenerys brings fire. They move alone — and may betray you.' },
   { title: 'Send an envoy', body: 'On your turn tap “Send envoy”. If you grow too strong, your ally may flip — classic balance of power.' },
 ]
 
@@ -76,8 +76,8 @@ export default function App() {
   const [thinking, setThinking] = useState<Seat | null>(null)
   const [bubble, setBubble] = useState<Bubble>({
     seat: null,
-    who: "Counselor's Table",
-    text: 'Two counselors share a table: strike the strong, spare the weak for now. Sit one camp and watch them pact — or betray.',
+    who: "The Small Council",
+    text: 'Two counselors share a table: strike the strong, spare the weak for now. Sit one house and watch them pact — or betray.',
   })
   const [log, setLog] = useState<LogRow[]>([])
   const [lastFrom, setLastFrom] = useState<number | null>(null)
@@ -514,7 +514,7 @@ export default function App() {
       <header className="top">
         <div>
           <h1>Counselor's Table</h1>
-          <p className="tag">Paid sitting · Celo identity & capped cashier</p>
+          <p className="tag">Ice & Fire intrigue · Celo hire & capped session</p>
         </div>
         {mode === 'home' ? (
           <a className="link" href="https://www.loops.house/agents-open-for-business" target="_blank" rel="noreferrer">
@@ -587,9 +587,9 @@ export default function App() {
             <label className="field">
               <span>Your camp</span>
               <select value={seatPick} onChange={(e) => setSeatPick(Number(e.target.value) as Seat)}>
-                <option value={0}>Rome (vs Carthage·Hannibal, Macedon·Antipater)</option>
-                <option value={1}>Carthage (vs Rome·Scipio, Macedon·Antipater)</option>
-                <option value={2}>Macedon (vs Rome·Scipio, Carthage·Hannibal)</option>
+                <option value={0}>Stark (vs Lannister·Tyrion, Targaryen·Daenerys)</option>
+                <option value={1}>Lannister (vs Stark·Jon, Targaryen·Daenerys)</option>
+                <option value={2}>Targaryen (vs Stark·Jon, Lannister·Tyrion)</option>
               </select>
             </label>
             <button className="btn primary" type="button" onClick={start} disabled={!hire.hired}>
@@ -597,8 +597,8 @@ export default function App() {
             </button>
           </section>
           <section className="card">
-            <h2>30-second balance of power</h2>
-            <p className="muted">All three camps AI-driven — skip to diplomacy highlights, then auto report art.</p>
+            <h2>30-second Game of Thrones diplomacy</h2>
+            <p className="muted">All three houses AI-driven — skip to betrayal highlights, then auto report art.</p>
             <div className="scenarios">
               {SCENARIOS.map((sc) => (
                 <button key={sc.id} className="scenario" type="button" onClick={() => startScenario(sc)}>
@@ -732,7 +732,7 @@ export default function App() {
 
           {ended && board ? (
             <div className="card end" role="status">
-              <strong>Mediterranean Dispatch</strong>
+              <strong>Raven Dispatch</strong>
               <p>{endgameChronicle(board, mode === 'play' ? humanSeat : null, w, diplo)}</p>
               <div className="actions">
                 <button className="btn" type="button" onClick={() => void makeReport()}>
@@ -809,10 +809,10 @@ export default function App() {
       {report ? (
         <div className="modal" role="dialog" aria-modal="true" onClick={() => setReport(null)}>
           <div className="modal-card report" onClick={(e) => e.stopPropagation()}>
-            <img src={report} alt="Mediterranean dispatch report" />
+            <img src={report} alt="Raven dispatch report" />
             <p className="muted small">Long-press to save on mobile, or download below.</p>
             <div className="actions">
-              <a className="btn primary inline" href={report} download="mediterranean-dispatch.png">
+              <a className="btn primary inline" href={report} download="raven-dispatch.png">
                 Save report
               </a>
               <button className="btn ghost" type="button" onClick={() => setReport(null)}>

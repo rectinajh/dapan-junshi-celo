@@ -1,7 +1,7 @@
 import type { BoardState } from './lib/rules/index'
 
 export type Seat = 0 | 1 | 2
-export const SEAT_NAME = ['Rome', 'Carthage', 'Macedon'] as const
+export const SEAT_NAME = ['Stark', 'Lannister', 'Targaryen'] as const
 
 export type Alliance = {
   a: Seat

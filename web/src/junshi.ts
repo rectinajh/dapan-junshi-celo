@@ -18,11 +18,11 @@ import {
 
 export { SEAT_NAME, campStrength }
 
-/** Three counselors — same rules, different temperaments */
+/** Three counselors — same rules, different Westerosi temperaments (fan homage) */
 export const PERSONA: Record<Seat, { name: string; style: string; caution: number; aggression: number }> = {
-  0: { name: 'Scipio', style: 'Scipio Africanus: patient, counters late, few cold words', caution: 1.4, aggression: 0.85 },
-  1: { name: 'Hannibal', style: 'Hannibal Barca: bold gambits, alpine daring, proud tone', caution: 0.75, aggression: 1.3 },
-  2: { name: 'Antipater', style: 'Antipater: alliance-minded, calculated, rarely rushes', caution: 1.1, aggression: 1 },
+  0: { name: 'Jon', style: 'Jon Snow: honor-bound, patient, few cold words, strikes late', caution: 1.4, aggression: 0.85 },
+  1: { name: 'Tyrion', style: 'Tyrion Lannister: witty deals, alliance-minded, rarely wastes a piece', caution: 1.1, aggression: 1 },
+  2: { name: 'Daenerys', style: 'Daenerys Targaryen: fire-forward, bold gambits, proud tone', caution: 0.75, aggression: 1.3 },
 }
 
 export function junshiTag(seat: Seat) {

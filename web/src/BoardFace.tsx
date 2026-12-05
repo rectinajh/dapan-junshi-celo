@@ -73,16 +73,16 @@ export function BoardFace() {
       </g>
       <circle cx={0} cy={0} r={rim} fill="none" stroke="#cf3a72" strokeWidth={6} />
       <g fontFamily={FACE} fontWeight={700} textAnchor="middle" dominantBaseline="central">
-        <text x={300} y={-170} fill="#d4416f" fontSize={28} opacity={0.7}>ZAMA</text>
-        <text x={-360} y={-170} fill="#d4416f" fontSize={28} opacity={0.7}>ALPS</text>
-        <text x={-40} y={340} fill="#d4416f" fontSize={28} opacity={0.7}>ISSUS</text>
+        <text x={300} y={-170} fill="#d4416f" fontSize={28} opacity={0.7}>TRIDENT</text>
+        <text x={-360} y={-170} fill="#d4416f" fontSize={28} opacity={0.7}>WALL</text>
+        <text x={-40} y={340} fill="#d4416f" fontSize={28} opacity={0.7}>BAY</text>
       </g>
       </g>
       {/* 营名贴在圆外缘内侧，不再画方框外的「大盘灭国 / 象棋」 */}
       <g fontFamily={FACE} fontWeight={700} textAnchor="middle" dominantBaseline="central">
-        <text x={0.0} y={-648} fill="#c22a2f" fontSize={36} opacity={0.92}>ROME</text>
-        <text x={-560} y={324} fill="#1e2422" fontSize={32} opacity={0.92}>CARTHAGE</text>
-        <text x={560} y={324} fill="#1f8a4c" fontSize={32} opacity={0.92}>MACEDON</text>
+        <text x={0.0} y={-648} fill="#c22a2f" fontSize={34} opacity={0.92}>STARK</text>
+        <text x={-560} y={324} fill="#1e2422" fontSize={26} opacity={0.92}>LANNISTER</text>
+        <text x={560} y={324} fill="#1f8a4c" fontSize={26} opacity={0.92}>TARGARYEN</text>
         <text x={287.8} y={-595.2} fill="#c22a2f" fontSize={16.8} opacity={0.78}>1</text>
         <text x={206.8} y={-628.0} fill="#c22a2f" fontSize={16.8} opacity={0.78}>2</text>
         <text x={136.5} y={-646.9} fill="#c22a2f" fontSize={16.8} opacity={0.78}>3</text>

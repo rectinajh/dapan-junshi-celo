@@ -8,8 +8,8 @@
 |---|---|
 | Form | Website + tiny hire / LLM proxies + on-chain identity & cashier scripts |
 | Tracks | **Altana** · **Self Agent ID** · (optional) Agent Vault login |
-| Theme | Mediterranean power struggle — **Rome · Carthage · Macedon** (not Three Kingdoms) |
-| Rules base | Three-player circular board derived from our open-source Xiangqi engine; **no rule authority on the client** beyond rendering |
+| Theme | **A Song of Ice and Fire–inspired** three-house struggle — **Stark · Lannister · Targaryen** (fan homage; not affiliated with GRRM / HBO) |
+| Rules base | Three-player circular board from our open-source Xiangqi engine; client does not invent rules |
 | What's new here | Hire gate, ERC-8004, Self gate, Altana session, attribution tags |
 | Repo | https://github.com/rectinajh/dapan-junshi-celo |
 | Chain | **Celo mainnet only** (for scoring) |
@@ -19,37 +19,34 @@
 - **App:** https://www.sanguoxiangqi.cn/celo-junshi/
 - **Hire API:** https://www.sanguoxiangqi.cn/celo-api/hire/config
 - **agent.json:** https://www.sanguoxiangqi.cn/celo-junshi/agent.json
-- Evidence table: [`docs/SUBMIT.md`](docs/SUBMIT.md)
-- Mainnet checklist (human signing): [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md)
-
-Local:
+- Evidence: [`docs/SUBMIT.md`](docs/SUBMIT.md)
+- Mainnet checklist: [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md)
 
 ```bash
 cd web && npm install && npm run dev
-# separate terminals:
 node ../server/junshi-proxy.mjs
 node ../server/hire-proxy.mjs
 ```
 
-## Story (player-facing)
+## Story (why this setting)
 
-You sit one of three camps in a Mediterranean endgame:
+Three great houses share one table. Pacts form against whoever is strongest; allies flip when you grow too powerful — the same **balance-of-power** logic as Westerosi intrigue, easy for anyone who knows the books or show.
 
-| Camp | Counselor | Temperament |
-|------|-----------|-------------|
-| **Rome** | Scipio | Patient, counters late |
-| **Carthage** | Hannibal | Aggressive, loves gambits |
-| **Macedon** | Antipater | Alliance-minded, calculated |
+| House | Counselor | Temperament |
+|-------|-----------|-------------|
+| **Stark** | Jon | Honor-bound, patient, counters late |
+| **Lannister** | Tyrion | Calculated deals, alliance-minded |
+| **Targaryen** | Daenerys | Fire-forward, aggressive gambits |
 
-Two AI counselors play the other camps from **legal moves only**. They form coalitions against the strongest camp, and they may **break alliances** when you grow too strong — balance-of-power diplomacy, not fantasy lore.
+Two AI counselors play the other houses from **legal moves only**. They coalition, send envoys, and may **betray** you mid-game.
 
 ## Loop (MVP)
 
 1. Counselor registered on Celo with ERC-8004 (+ Self recommended)  
-2. Owner grants an Altana session key (cap / allowlist / expiry; revocable in one tx)  
+2. Owner grants an Altana session key (cap / allowlist / expiry; revocable)  
 3. An **independent wallet** pays a tagged hire fee → unlocks **Start sitting**  
 4. Off-chain game: you move; counselors reply inside `legalMoves`  
-5. Counselor may pay its own inference via x402 **inside** the session cap  
+5. Counselor may pay inference via x402 **inside** the session cap  
 
 ## Architecture
 
@@ -64,20 +61,21 @@ Owner ──Altana grantSession(cap, allowlist, expiry)──► counselor
 
 ## Old base vs new work (judging window from 20 Nov)
 
-| Already existed (engine / prior demos) | New in this repo |
-|----------------------------------------|------------------|
+| Already existed | New in this repo |
+|-----------------|------------------|
 | Three-camp circular rules, legal moves, elimination | Counselor ERC-8004 + Self hire gate |
 | Sitting UI + LLM pick/line | Tagged hire / x402 cashier |
 | Local / proxy inference fallback | Altana session limits + revoke story |
 | Static hosting | Attribution-tag wiring + evidence pack |
-| Three Kingdoms skin (retired here) | **Rome / Carthage / Macedon** narrative |
+| Prior skins (Three Kingdoms / Mediterranean) | **Stark / Lannister / Targaryen** fan homage |
 
 ## Compliance
 
-- Scoreable txs: **Celo mainnet** + your Loops **attribution tag** (no backfill)  
-- Independent users: non-team, non-self-funded wallets  
-- No per-move on-chain chess; no Textile FX corridor stretch  
-- Secrets stay in `.env`, never in git  
+- Scoreable txs: **Celo mainnet** + Loops **attribution tag** (no backfill)  
+- Independent users: non-team, non-self-funded  
+- No per-move on-chain chess; no Textile FX stretch  
+- Secrets in `.env` only  
+- **IP:** ASOIAF / Game of Thrones names used as recognizable fan homage for a hackathon demo; not an official product  
 
 ## Skill
 
