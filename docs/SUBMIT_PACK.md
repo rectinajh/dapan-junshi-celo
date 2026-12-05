@@ -113,15 +113,14 @@ loops project create --event agents-open-for-business \
 | **Independent hire** | https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c |
 | JSON | `docs/escrow-evidence.json` · `altana-evidence.json` · `inference-payment.json` |
 
-## 独立雇佣操作（你截图里差这一步）
+## 独立雇佣（已完成）
 
-钱包 `0x2467cCc560323C3aF7CC91a17ee9CFF6500dcdA7` 备好 Celo USDT 后，打开 Demo 点 **Pay hire with wallet**（**0.01 USDT**/次）。  
-**不要用** PayTo 同地址自转；Local demo **不计分**。
-
-付成功后把 tx 填进 [`SUBMIT.md`](./SUBMIT.md)「Independent hire tx」。
+- Payer: `0x2467cCc560323C3aF7CC91a17ee9CFF6500dcdA7`  
+- Tx: https://celoscan.io/tx/0x88b14f9db9bc9a63411ac542c7eec354723ec79f7be834f8f704e4ab4101e30c  
+- Evidence: [`hire-evidence.json`](./hire-evidence.json) · `assets/shots/lobby-hired.jpg` · `board-play.jpg`
 
 ## 30 秒 pitch
 
-1. **Real hire** — 独立钱包打标付费才解锁坐镇  
+1. **Real hire** — 独立钱包打标付费才解锁坐镇（已有主网 tx）  
 2. **Real escrow** — DeskEscrow 锁款；终局/认输自动放；超限要 owner 批  
 3. **Real cap** — Altana 限额 + 一键 revoke + 打标推理小费  
