@@ -131,10 +131,12 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204)
     return res.end()
   }
-  if (req.method === 'GET' && url === '/emerge-api/health') {
+  const healthOk = url === '/emerge-api/health' || url === '/celo-api/health' || url === '/health'
+  const junshiOk = url === '/emerge-api/junshi' || url === '/celo-api/junshi' || url === '/junshi'
+  if (req.method === 'GET' && healthOk) {
     return send(res, 200, { ok: true, model: MODEL, keyed: Boolean(API_KEY) })
   }
-  if (req.method !== 'POST' || url !== '/emerge-api/junshi') return send(res, 404, { error: 'not_found' })
+  if (req.method !== 'POST' || !junshiOk) return send(res, 404, { error: 'not_found' })
   const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '')
   if (!rateOk(ip)) return send(res, 429, { error: 'rate_limited' })
   if (!API_KEY) return send(res, 503, { error: 'no_key' })
