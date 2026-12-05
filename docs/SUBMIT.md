@@ -22,8 +22,9 @@
 | Revoke tx | https://celoscan.io/tx/… |
 | 独立用户雇佣 tx | https://celoscan.io/tx/… |
 | 独立用户说明 | 团队外钱包；非自转 |
-| 演示 URL | https://www.sanguoxiangqi.cn/celo-junshi/ |
+| 演示 URL | https://www.sanguoxiangqi.cn/celo-junshi/ （已上线；可先本地 demo 解锁） |
 | Agent Vault 登录证明 | 截图 / 说明（登录即达标） |
+| Skill | `.agents/skills/loops-agents-open-for-business/`（已 `npx loopshouse add`） |
 
 ## 评委 30 秒三亮点
 

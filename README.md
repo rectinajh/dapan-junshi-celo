@@ -15,8 +15,11 @@
 
 ## 演示
 
-- **静态站：** （部署后填）`https://www.sanguoxiangqi.cn/celo-junshi/`
+- **静态站：** https://www.sanguoxiangqi.cn/celo-junshi/
+- **雇佣 API：** https://www.sanguoxiangqi.cn/celo-api/hire/config
+- **agent.json：** https://www.sanguoxiangqi.cn/celo-junshi/agent.json
 - **8004 / Celoscan / Altana：** 见 [`docs/SUBMIT.md`](docs/SUBMIT.md) 证据表
+- **人工主网步骤：** [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md)
 
 本地：
 

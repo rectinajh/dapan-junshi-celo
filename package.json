@@ -12,6 +12,7 @@
     "send:tagged": "node scripts/send-tagged-tx.mjs"
   },
   "dependencies": {
+    "@celo/attribution-tags": "^0.5.0",
     "viem": "^2.21.0"
   }
 }
