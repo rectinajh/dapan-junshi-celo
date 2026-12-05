@@ -13,7 +13,7 @@
 
 | Evidence | Value |
 |----------|-------|
-| Attribution tag | _paste after enroll_ |
+| Attribution tag | `celo_a7a9f0d41fd3` |
 | x402 PayTo | _0x…_ |
 | ERC-8004 agentId | _after register_ |
 | 8004scan | https://8004scan.io/… |
