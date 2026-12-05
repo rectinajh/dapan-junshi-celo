@@ -4,20 +4,16 @@
 
 ## 1. Loops 登录与报名（拿 tag）
 
-OTP 已发到 `rectinajh@gmail.com`（若过期重跑）：
+**已完成（2026-12-05）：** 已登录 `rectinajh@gmail.com`，已 enroll。
 
-```bash
-loops auth login --email rectinajh@gmail.com
-loops auth verify --email rectinajh@gmail.com --code <6位>
-loops enroll --event agents-open-for-business --name "H Jiang"
-loops project get --event agents-open-for-business   # 读 celo.attributionTag
-```
+| | |
+|--|--|
+| Attribution tag | `celo_a7a9f0d41fd3` |
+| dataSuffix | `0x63656c6f5f613761396630643431666433110080218021802180218021802180218021` |
 
-把 `ATTRIBUTION_TAG` 与 x402 PayTo 写入本机 `.env` 与服务器 `/opt/celo-junshi/hire.env`，然后：
+已写入本地 `.env` 与服务器 `hire.env`（`attributionTagPresent=true`）。
 
-```bash
-ssh root@169.58.116.253 'systemctl restart celo-junshi-hire'
-```
+下一步还缺：`PRIVATE_KEY`（注册 8004 / 打标交易）、`X402_PAYTO`（收银地址，可与 agent 钱包相同）。
 
 ## 2. ERC-8004 注册
 
