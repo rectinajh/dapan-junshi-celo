@@ -40,10 +40,20 @@ import {
   loadHire,
   saveHire,
   unlockDemo,
+  payHireWithWallet,
   verifyHire,
   type HireConfig,
   type HireStatus,
 } from './hire'
+import {
+  boardHashHex,
+  fetchEscrowConfig,
+  randomTableId,
+  requestSettleIntent,
+  submitSettle,
+  type EscrowConfig,
+  type SettleIntent,
+} from './escrow'
 
 function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms))
@@ -94,8 +104,15 @@ export default function App() {
   const [hireTx, setHireTx] = useState('')
   const [hireBusy, setHireBusy] = useState(false)
   const [hireMsg, setHireMsg] = useState('')
+  const [hireAdvanced, setHireAdvanced] = useState(false)
+  const [escrowCfg, setEscrowCfg] = useState<EscrowConfig | null>(null)
+  const [escrowMsg, setEscrowMsg] = useState('')
+  const [escrowBusy, setEscrowBusy] = useState(false)
+  const [escrowIntent, setEscrowIntent] = useState<SettleIntent | null>(null)
+  const [escrowTx, setEscrowTx] = useState<string | null>(null)
 
   const boardRef = useRef<BoardState | null>(null)
+  const logRef = useRef<LogRow[]>([])
   const diploRef = useRef<DiploState>(emptyDiplo())
   const humanRef = useRef<Seat | null>(1)
   const quotesRef = useRef<Quote[]>([])
@@ -114,8 +131,118 @@ export default function App() {
   useEffect(() => {
     warmBrain()
     void fetchHireConfig().then((c) => setHireCfg(c))
+    void fetchEscrowConfig().then((c) => setEscrowCfg(c))
     return () => void (aiGen.current += 1)
   }, [])
+
+  function moveSourceCounts() {
+    const rows = logRef.current
+    let you = 0
+    let counselor = 0
+    let local = 0
+    for (const r of rows) {
+      if (r.source === 'you') you++
+      else if (r.source === 'deepseek') counselor++
+      else local++
+    }
+    return { you, counselor, local }
+  }
+
+  async function prepareEscrowSettle(reason: 0 | 1 | 2) {
+    const b = boardRef.current
+    if (!b) return
+    const w = winner(b) as Seat | null
+    setEscrowBusy(true)
+    setEscrowMsg('')
+    setEscrowTx(null)
+    try {
+      const tableId = await randomTableId()
+      const boardHash = await boardHashHex({
+        ply: b.ply,
+        turn: b.turn,
+        eliminated: b.eliminated,
+        cells: b.cells.map((c) => ({ p: c.piece, s: c.seat })),
+        reason,
+      })
+      // Demo: winner address is hire payer placeholder; seats are off-chain indices.
+      // Oracle message binds boardHash; on-chain payout seats are set when the table was opened.
+      const winnerAddr =
+        (hire.payer as string | undefined) ||
+        '0xB675d67909185f5E983EC51b2AED14667eA31b33'
+      const eliminated = b.eliminated.map((x) => !!x) as boolean[]
+      if (w != null) {
+        // mark non-winners eliminated for the oracle message
+        for (let i = 0; i < 3; i++) if (i !== w) eliminated[i] = true
+        eliminated[w] = false
+      }
+      const intent = await requestSettleIntent({
+        tableId,
+        boardHash,
+        winner: winnerAddr,
+        eliminated,
+        reason,
+      })
+      setEscrowIntent(intent.ok ? intent : null)
+      setEscrowMsg(
+        intent.ok
+          ? `Oracle signed settle (${reason === 2 ? 'resign' : reason === 1 ? 'elim' : 'endgame'}). Submit on-chain when the table is funded.`
+          : intent.error || 'settle-intent failed',
+      )
+    } finally {
+      setEscrowBusy(false)
+    }
+  }
+
+  async function broadcastEscrowSettle() {
+    if (!escrowIntent?.ok) return
+    setEscrowBusy(true)
+    const r = await submitSettle({
+      tableId: escrowIntent.tableId,
+      boardHash: escrowIntent.boardHash,
+      winner: escrowIntent.winner,
+      eliminated: escrowIntent.eliminated,
+      reason: escrowIntent.reason,
+    })
+    setEscrowBusy(false)
+    if (!r.ok) {
+      setEscrowMsg(r.error || 'submit failed')
+      return
+    }
+    setEscrowTx(r.txHash || null)
+    setEscrowMsg(`Settled on-chain · ${r.txHash?.slice(0, 10)}…`)
+  }
+
+  function resignGame() {
+    const b = boardRef.current
+    if (!b || mode !== 'play') return
+    // Mark human house eliminated by capturing narrative — board has no resign helper,
+    // so we end the play session and treat remaining strongest AI as winner for escrow.
+    const others = aliveSeats(b).filter((s) => s !== humanSeat)
+    const w = others[0] ?? null
+    setBubble({
+      seat: humanSeat,
+      who: `You·${SEAT_NAME[humanSeat]}`,
+      text: 'You resign the seat. Counselors claim the table.',
+    })
+    pushLog({
+      ply: b.ply,
+      who: `You·${SEAT_NAME[humanSeat]}`,
+      seat: humanSeat,
+      desc: 'resign',
+      source: 'you',
+    })
+    if (w != null) {
+      const next = {
+        ...b,
+        eliminated: b.eliminated.map((e, i) => e || i === humanSeat) as [boolean, boolean, boolean],
+      }
+      // If only one left, winner() will see it on next render if we eliminate human and one more —
+      // for two remaining, leave as unfinished watch; for escrow we still sign resign.
+      setB(next)
+    }
+    setBusy(true)
+    void prepareEscrowSettle(2)
+  }
 
   async function onVerifyHire() {
     setHireBusy(true)
@@ -132,6 +259,29 @@ export default function App() {
     setHireMsg('Hire confirmed — you can start sitting')
   }
 
+  async function onPayWithWallet() {
+    if (!hireCfg) {
+      setHireMsg('Hire config not loaded — retry in a moment')
+      return
+    }
+    setHireBusy(true)
+    setHireMsg('Confirm in your wallet…')
+    const r = await payHireWithWallet(hireCfg)
+    setHireBusy(false)
+    if (!r.ok) {
+      setHireMsg(r.error || 'payment failed')
+      if (r.txHash) setHireTx(r.txHash)
+      return
+    }
+    setHire(loadHire())
+    if (r.txHash) setHireTx(r.txHash)
+    setHireMsg(
+      r.method === 'usdt'
+        ? `Paid ${hireCfg.priceUsdt} USDT (tagged) — unlocked`
+        : 'Paid tagged CELO tip — unlocked',
+    )
+  }
+
   async function onDemoUnlock() {
     setHireBusy(true)
     setHireMsg('')
@@ -145,7 +295,12 @@ export default function App() {
     setHireMsg('Local demo unlocked (not scored)')
   }
 
-  const pushLog = (row: LogRow) => setLog((l) => [row, ...l].slice(0, 40))
+  const pushLog = (row: LogRow) =>
+    setLog((l) => {
+      const next = [row, ...l].slice(0, 40)
+      logRef.current = next
+      return next
+    })
   const pushQuote = (q: Quote) => {
     quotesRef.current = [...quotesRef.current, q].slice(-30)
   }
@@ -462,6 +617,7 @@ export default function App() {
     const quotes = quotesRef.current
       .slice()
       .sort((x, y) => (y.source === 'deepseek' ? 1 : 0) - (x.source === 'deepseek' ? 1 : 0) || y.line.length - x.line.length)
+    const counts = moveSourceCounts()
     const input: ReportInput = {
       subtitle: mode === 'watch' && scenario ? `Watch · ${scenario.title}` : `You sat ${SEAT_NAME[humanSeat]}`,
       verdict: endgameChronicle(b, mode === 'play' ? humanSeat : null, w, diploRef.current).split(' Diplomacy:')[0]!,
@@ -469,6 +625,7 @@ export default function App() {
       power: aliveSeats(b).map((seat) => ({ seat, value: Math.round(s[seat] / 100) })),
       chronicle: diploRef.current.chronicle,
       quotes,
+      moveSources: counts,
       url: SHARE_URL,
     }
     if (report) URL.revokeObjectURL(report)
@@ -532,9 +689,21 @@ export default function App() {
           <section className="card hero">
             <h2>Hire a counselor (Celo)</h2>
             <p className="muted">
-              The board stays off-chain; chain only does <strong>ERC-8004 identity</strong>, a <strong>tagged hire fee</strong>, and <strong>Altana limits</strong>.
-              Unverified counselors cannot charge. Three-sided chess — pieces read as K/R/N/B/G/C/P; moves stay inside legalMoves.
+              The board stays off-chain; chain does <strong>DeskEscrow</strong> (lock / auto-pay / over-limit approve),{' '}
+              <strong>ERC-8004 identity</strong>, a <strong>tagged hire fee</strong>, and <strong>Altana</strong> session limits.
+              Unverified counselors cannot charge. Pieces read as K/R/N/B/G/C/P; moves stay inside legalMoves.
             </p>
+            {escrowCfg?.escrow ? (
+              <p className="muted small">
+                DeskEscrow:{' '}
+                <a className="link" href={`https://celoscan.io/address/${escrowCfg.escrow}`} target="_blank" rel="noreferrer">
+                  {escrowCfg.escrow.slice(0, 10)}…
+                </a>
+                {' · '}
+                {escrowCfg.token}
+                {escrowCfg.evidence ? ' · mainnet evidence on file' : ''}
+              </p>
+            ) : null}
             <div className="hire-box">
               <div className="muted small">
                 Self: {hireCfg == null ? '…' : hireCfg.selfVerified ? 'verified — can charge' : 'unverified (no fee)'}
@@ -546,7 +715,14 @@ export default function App() {
               {hire.hired ? (
                 <p className="hire-ok">
                   Hired{hire.demo ? ' (demo, not scored)' : ''}
-                  {hire.txHash ? ` · ${hire.txHash.slice(0, 10)}…` : ''}
+                  {hire.txHash ? (
+                    <>
+                      {' · '}
+                      <a className="link" href={`https://celoscan.io/tx/${hire.txHash}`} target="_blank" rel="noreferrer">
+                        {hire.txHash.slice(0, 10)}…
+                      </a>
+                    </>
+                  ) : null}
                   <button
                     className="btn ghost small"
                     type="button"
@@ -561,18 +737,19 @@ export default function App() {
                 </p>
               ) : (
                 <>
-                  <label className="field">
-                    <span>Hire tx hash (Celo mainnet)</span>
-                    <input
-                      value={hireTx}
-                      onChange={(e) => setHireTx(e.target.value)}
-                      placeholder="0x…"
-                      spellCheck={false}
-                    />
-                  </label>
-                  <div className="actions">
-                    <button className="btn envoy" type="button" disabled={hireBusy || !hireTx.trim()} onClick={() => void onVerifyHire()}>
-                      Verify & unlock
+                  <p className="muted small hire-steps">
+                    1. Independent wallet on Celo → 2. Need ~{hireCfg?.priceUsdt || '0.01'}{' '}
+                    <strong>USDT</strong> (native CELO tip fails on EIP-7702 PayTo) → 3. Tap pay
+                    (auto-tags) → 4. Start sitting.
+                  </p>
+                  <div className="actions hire-actions">
+                    <button
+                      className="btn primary hire-pay"
+                      type="button"
+                      disabled={hireBusy || !hireCfg?.payTo}
+                      onClick={() => void onPayWithWallet()}
+                    >
+                      {hireBusy ? 'Waiting for wallet…' : `Pay hire with wallet`}
                     </button>
                     {hireCfg?.allowDemo ? (
                       <button className="btn ghost" type="button" disabled={hireBusy} onClick={() => void onDemoUnlock()}>
@@ -580,6 +757,32 @@ export default function App() {
                       </button>
                     ) : null}
                   </div>
+                  <button className="link hire-advanced-toggle" type="button" onClick={() => setHireAdvanced((v) => !v)}>
+                    {hireAdvanced ? 'Hide paste-tx' : 'Already paid? Paste tx hash'}
+                  </button>
+                  {hireAdvanced ? (
+                    <>
+                      <label className="field">
+                        <span>Hire tx hash</span>
+                        <input
+                          value={hireTx}
+                          onChange={(e) => setHireTx(e.target.value)}
+                          placeholder="0x…"
+                          spellCheck={false}
+                        />
+                      </label>
+                      <div className="actions">
+                        <button
+                          className="btn envoy"
+                          type="button"
+                          disabled={hireBusy || !hireTx.trim()}
+                          onClick={() => void onVerifyHire()}
+                        >
+                          Verify & unlock
+                        </button>
+                      </div>
+                    </>
+                  ) : null}
                 </>
               )}
               {hireMsg ? <p className="muted small">{hireMsg}</p> : null}
@@ -673,6 +876,14 @@ export default function App() {
                 <button className="btn ghost" type="button" onClick={start}>
                   New game
                 </button>
+                <button
+                  className="btn ghost"
+                  type="button"
+                  disabled={busy || w != null}
+                  onClick={() => resignGame()}
+                >
+                  Resign
+                </button>
               </div>
             ) : null}
             {envoyOpen && board ? (
@@ -734,14 +945,39 @@ export default function App() {
             <div className="card end" role="status">
               <strong>Raven Dispatch</strong>
               <p>{endgameChronicle(board, mode === 'play' ? humanSeat : null, w, diplo)}</p>
+              <p className="muted small">
+                Move sources — you {moveSourceCounts().you} · counselor {moveSourceCounts().counselor} · local{' '}
+                {moveSourceCounts().local}
+              </p>
               <div className="actions">
                 <button className="btn" type="button" onClick={() => void makeReport()}>
                   Make report art
                 </button>
+                <button
+                  className="btn"
+                  type="button"
+                  disabled={escrowBusy}
+                  onClick={() => void prepareEscrowSettle(0)}
+                >
+                  Sign escrow settle
+                </button>
+                {escrowIntent?.ok ? (
+                  <button className="btn ghost light" type="button" disabled={escrowBusy} onClick={() => void broadcastEscrowSettle()}>
+                    Broadcast settle
+                  </button>
+                ) : null}
                 <button className="btn ghost light" type="button" onClick={mode === 'play' ? start : () => scenario && startScenario(scenario)}>
                   New game
                 </button>
               </div>
+              {escrowMsg ? <p className="muted small">{escrowMsg}</p> : null}
+              {escrowTx ? (
+                <p className="muted small">
+                  <a className="link" href={`https://celoscan.io/tx/${escrowTx}`} target="_blank" rel="noreferrer">
+                    Celoscan settle
+                  </a>
+                </p>
+              ) : null}
             </div>
           ) : null}
 

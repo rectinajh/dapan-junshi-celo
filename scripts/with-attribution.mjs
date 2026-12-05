@@ -8,9 +8,10 @@ import { celo } from 'viem/chains'
 import { withAttribution } from '@celo/attribution-tags'
 
 export function makeClients() {
-  const key = process.env.PRIVATE_KEY
+  let key = process.env.PRIVATE_KEY || ''
   const tag = process.env.ATTRIBUTION_TAG
   if (!key) throw new Error('PRIVATE_KEY required')
+  if (!key.startsWith('0x')) key = '0x' + key
   if (!tag) console.warn('ATTRIBUTION_TAG empty — txs will NOT count on Loops')
 
   const account = privateKeyToAccount(/** @type {`0x${string}`} */ (key))

@@ -1,0 +1,12 @@
+{
+  "kind": "inference-self-pay",
+  "chainId": 42220,
+  "from": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "to": "0x000000000000000000000000000000000000dEaD",
+  "valueWei": "50000000000000",
+  "valueCelo": "0.00005",
+  "txHash": "0x7a93211f7a1f95a7e0991e1757d6c564dc4bf444657e56671ab754484c28eb6a",
+  "attributionTag": "celo_a7a9f0d41fd3",
+  "note": "Tagged tip used as X-Payment-Proof for junshi-proxy when JUNSHI_REQUIRE_PAYMENT=1",
+  "at": "2026-12-05T11:56:34.456Z"
+}

@@ -3,6 +3,7 @@ web/node_modules/
 web/dist/
 web/.qmuse/
 .agents/
+.altana/
 .DS_Store
 *.log
 .env

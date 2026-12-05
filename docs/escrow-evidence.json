@@ -1,0 +1,47 @@
+{
+  "chainId": 42220,
+  "escrow": "0x0aea880f18232fe82eda800a874f5cbe99dd5693",
+  "token": "native-CELO",
+  "owner": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "oracle": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "commissionRecipient": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "autoSettle": {
+    "label": "auto-commission",
+    "tableId": "0x223caa9cb3791d7e2e4bed69f1fd4364e551b9fd7801e3d33e246c6602e0dcce",
+    "stake": "10000000000000000",
+    "autoLimit": "1000000000000000000",
+    "commissionBps": 500,
+    "openTx": "0xc5c010590f1286f5b49c2762bc0cf3a4291cc2e89beca435ba8ebaf82b96ec6c",
+    "settleTx": "0x622a19f8142b21f48f78374a26423d810681e578be5b6a0859e9d9b791fb35cc",
+    "approveTx": null,
+    "boardHash": "0x279a9e5dd39d9fc44dbd642fc88e3626990a0a3a68dcd431ae01f8953d90e637",
+    "winner": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+    "eliminated": [
+      false,
+      true,
+      true
+    ],
+    "reason": "endgame"
+  },
+  "overLimitApprove": {
+    "label": "over-limit",
+    "tableId": "0x978c1223f7135a1b8d1767f4dbd5ddccb523caa2510c6107e0ceceac115fa5cb",
+    "stake": "20000000000000000",
+    "autoLimit": "50000000000000000",
+    "commissionBps": 0,
+    "openTx": "0xb513bcc819dca35b9d54d6751ef85e5dab5563abbcefcdf7aabb6c02c9da8d12",
+    "settleTx": "0xf3018c453286ba8b9f0eeff74138d7152fd8a37e4cee6fc85637105a7b972590",
+    "approveTx": "0x8c3b29373d47b2712fafeb8e2edd0987b8262a35f9bd3b7fb7825ae3136dfdb6",
+    "boardHash": "0x76646beb22ef2928d064b8ec777685197e36ff7eae87e035c86aca67c10d1e5f",
+    "winner": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+    "eliminated": [
+      false,
+      true,
+      true
+    ],
+    "reason": "endgame"
+  },
+  "celoscanContract": "https://celoscan.io/address/0x0aea880f18232fe82eda800a874f5cbe99dd5693",
+  "notes": "Same EOA occupies three seats for demo. Auto path pays 5% commission to PayTo. Over-limit path requires owner approveSettlement.",
+  "at": "2026-12-05T11:54:46.814Z"
+}

@@ -9,9 +9,15 @@
     "proxy:junshi": "node server/junshi-proxy.mjs",
     "proxy:hire": "node server/hire-proxy.mjs",
     "register:8004": "node scripts/register-8004.mjs",
-    "send:tagged": "node scripts/send-tagged-tx.mjs"
+    "send:tagged": "node scripts/send-tagged-tx.mjs",
+    "altana:session": "node scripts/altana-grant-revoke.mjs",
+    "escrow:deploy": "node scripts/deploy-escrow.mjs",
+    "escrow:demo": "node scripts/escrow-demo.mjs",
+    "pay:inference": "node scripts/pay-inference-tagged.mjs",
+    "proxy:escrow": "node server/escrow-proxy.mjs"
   },
   "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
     "@celo/attribution-tags": "^0.5.0",
     "viem": "^2.21.0"
   }

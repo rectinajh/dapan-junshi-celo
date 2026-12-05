@@ -1,0 +1,9 @@
+{
+  "chainId": 42220,
+  "token": "native-CELO",
+  "address": "0x0aea880f18232fe82eda800a874f5cbe99dd5693",
+  "deployTx": "0xc880bebd5be8cb041dc019bc97274dc891ce6fa30096938d9e3ddc2ebc2c2080",
+  "oracle": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "owner": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "deployedAt": "2026-12-05T11:53:52.072Z"
+}

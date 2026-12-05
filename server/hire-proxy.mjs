@@ -14,7 +14,7 @@ const PORT = Number(process.env.HIRE_PORT || 18091)
 const HOST = process.env.HOST || '127.0.0.1'
 const RPC = process.env.CELO_RPC_URL || 'https://forno.celo.org'
 const PAYTO = (process.env.X402_PAYTO || '').toLowerCase()
-const PRICE = process.env.HIRE_PRICE_USDT || '0.10'
+const PRICE = process.env.HIRE_PRICE_USDT || '0.01'
 const USDT = (process.env.USDT_ADDRESS || '0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e').toLowerCase()
 const SELF_VERIFIED = process.env.SELF_VERIFIED === '1'
 const ALLOW_DEMO = process.env.HIRE_ALLOW_DEMO === '1'
@@ -104,9 +104,11 @@ const server = http.createServer(async (req, res) => {
         chainId: 42220,
         payTo: PAYTO || null,
         priceUsdt: PRICE,
+        tipCelo: process.env.HIRE_TIP_CELO || '0.0001',
         usdt: USDT,
         selfVerified: SELF_VERIFIED,
         allowDemo: ALLOW_DEMO,
+        attributionTag: TAG || null,
         attributionTagPresent: Boolean(TAG),
         agentId: AGENT_ID || null,
       })

@@ -9,16 +9,23 @@
 3. **Revoke 交易 hash**（一笔撤销）  
 4. （加分）session 内一笔 x402 自付推理或 buy 调用  
 
+## 一键脚本（推荐）
+
+```bash
+set -a && source .env && set +a
+CELO_RPC_URL=https://rpc.ankr.com/celo npm run altana:session
+```
+
+产出：`docs/altana-evidence.json`（grant/revoke hash、cap、allowlist、expiry）。  
+脚本会去掉 `CELO.provisionAlso=[ETHEREUM]`，避免 Eth nonce 覆盖 Celo EIP-7702 auth（否则 `invalid auth item nonce, expected N, got M`）。
+
 ## 推荐操作顺序
 
-1. 在 Altana 创建非托管 Smart Agentic Wallet（owner 持 admin key）  
-2. 首次 `grantSession` 时可自动注册 ERC-8004；或设自定义名「大盘军师」后注册  
-3. Session 参数建议演示值：
-   - spend cap：例如每日 ≤ 1 USD₮  
-   - allowlist：x402 facilitator / USDT / 本仓 hire 相关合约  
-   - expiry：黑客松截止后数日  
-4. 用 session key 付一笔小额 x402（军师自付推理）  
-5. Owner 发一笔 revoke，把 hash 填进 `docs/SUBMIT.md`  
+1. `npm run altana:session`（owner admin key = `PRIVATE_KEY`）  
+2. 本仓已单独注册 ERC-8004 #10267，脚本里 `agentIdentity: false`  
+3. Session 演示值：每日 ≤ 1 USD₮ · allowlist=USDT · expiry≈截止后数日  
+4. （加分）用 session key 付一笔小额 x402  
+5. Revoke hash 已写入 `docs/SUBMIT.md` / `altana-evidence.json`  
 
 ## 与本产品的对应
 

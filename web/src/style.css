@@ -117,6 +117,31 @@ select,
   font-weight: 700;
 }
 
+.hire-steps {
+  margin: 8px 0 10px;
+  line-height: 1.45;
+}
+
+.hire-actions {
+  flex-wrap: wrap;
+}
+
+.hire-pay {
+  width: auto;
+  min-width: 200px;
+  flex: 1;
+}
+
+.hire-advanced-toggle {
+  display: inline-block;
+  margin: 10px 0 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -1,0 +1,38 @@
+{
+  "chainId": 42220,
+  "adminEoa": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "altanaWallet": "0xB675d67909185f5E983EC51b2AED14667eA31b33",
+  "attributionTag": "celo_a7a9f0d41fd3",
+  "appCode": "celo_a7a9f0d41fd3",
+  "session": {
+    "spendCap": "1 USD₮ / day",
+    "allowlist": [
+      "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e"
+    ],
+    "expiryUnix": 1797334683,
+    "expiryIso": "2026-12-15T11:38:03.000Z",
+    "publicKey": "0x04a76e21d95f5a3df5b8f9288eadcc7483dba505d9c3be18d327d16b998c7d1b98d6197201bb5d8ff71f26b324d70bb9cddbdfa6eedd87142dab495a04d37a3bef",
+    "grantTx": "0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50",
+    "grantLegs": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50",
+        "blockNumber": "84569934"
+      },
+      {
+        "chainId": 42220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50",
+        "blockNumber": "84569934"
+      }
+    ]
+  },
+  "revokeTx": "0xc2fd0e8f95b29e0c6143fd48da0febe23bde31c6907d38f9d194c3cf5fd77084",
+  "revokeStatus": "revoked",
+  "notes": "agentIdentity:false — ERC-8004 agentId 10267 already registered separately",
+  "inferenceSelfPayTx": "0x7a93211f7a1f95a7e0991e1757d6c564dc4bf444657e56671ab754484c28eb6a"
+}

@@ -2,96 +2,107 @@
 
 > Submission for [Agents Open for Business](https://www.loops.house/agents-open-for-business) · **Altana Smart Agentic Wallets** (primary) + **Self Agent ID** + light Agent Vault login
 
-**One-liner:** The board stays **off-chain**. On **Celo mainnet** we only wire an **ERC-8004** counselor identity, a **tagged hire payment**, and an **Altana session** (spend cap / allowlist / expiry / revoke). A real user hires a Self-verified counselor to sit the other houses at a **three-sided chess** table; the agent collects the fee and may pay its own inference inside the session — it cannot drain the treasury.
-
 | | |
 |---|---|
-| Form | Website + tiny hire / LLM proxies + on-chain identity & cashier scripts |
-| Tracks | **Altana** · **Self Agent ID** · (optional) Agent Vault login |
-| Theme | **A Song of Ice and Fire–inspired** three-house struggle — **Stark · Lannister · Targaryen** (fan homage; not affiliated with GRRM / HBO) |
-| Game | **Three-sided chess** with familiar piece letters (**K R N B G C P**) on a circular board |
-| What's new here | Hire gate, ERC-8004, Self gate, Altana session, attribution tags |
 | Repo | https://github.com/rectinajh/dapan-junshi-celo |
+| Demo | https://www.sanguoxiangqi.cn/celo-junshi/ |
 | Chain | **Celo mainnet only** (for scoring) |
+| Theme | Ice & Fire houses · **Stark · Lannister · Targaryen** (fan homage) |
+| Board | Off-chain three-sided chess (letters **K R N B G C P**) |
 
-## Demo
+## Background
 
-- **App:** https://www.sanguoxiangqi.cn/celo-junshi/
-- **Hire API:** https://www.sanguoxiangqi.cn/celo-api/hire/config
-- **agent.json:** https://www.sanguoxiangqi.cn/celo-junshi/agent.json
-- Evidence: [`docs/SUBMIT.md`](docs/SUBMIT.md)
-- Mainnet checklist: [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md)
+Three-house elimination chess is fun to play, painful to settle: who paid the table stake, who hired the AI counselor, and who gets paid when a house falls? Agents that “sit” for you also need to spend on inference — without a blank cheque on the owner’s wallet.
+
+This strip keeps the **board off-chain** and puts only **money + identity + spend limits** on Celo.
+
+## Problem
+
+1. **Table fees without escrow** → endgame arguments (“pay me”) instead of automatic payout when a house is eliminated / someone resigns.  
+2. **Paid counselors without bounds** → hire fee, inference cost, and identity are unclear; a runaway agent can drain funds.  
+3. **Judges need tagged mainnet proof** → independent hire, searchable agent id, revocable session.
+
+## How we solve it
+
+```text
+Independent user ──tagged hire──► hire-proxy (PayTo + Self gate) ──► unlock sitting
+Three seats ──deposit CELO──► DeskEscrow ──oracle settle──► auto payout / owner approve
+Owner ──Altana grantSession(cap, allowlist, expiry)──► counselor (revocable)
+Counselor ──tagged inference tip──► proof for junshi-proxy (optional 402 gate)
+Board / legalMoves stay off-chain; moves tagged you | deepseek | local
+```
+
+| Layer | Mechanism |
+|-------|-----------|
+| **DeskEscrow** | Lock stake → settle on oracle-signed endgame/elim/resign → auto pay; **over autoLimit → `approveSettlement`** |
+| **Hire gate** | Tagged Celo payment to PayTo unlocks “Start sitting” |
+| **Identity** | ERC-8004 agent `#10267` (Self gate via env / docs) |
+| **Spend cap** | Altana session: USDT allowlist, daily cap, **revoke tx** |
+| **Move source** | Log + report art count you / counselor / local |
+| **Not in this track** | Textile FX / Stablecoin Corridors (gas redeem) — deferred |
+
+## Done / deferred
+
+| Item | Status |
+|------|--------|
+| 1 DeskEscrow lock + auto settle + over-limit approve | **Done** (mainnet evidence) |
+| 2 Hire fee + commission on settle + searchable 8004 + move sources + inference tip | **Done** (Self = env gate; not full Self Protocol UX) |
+| Gas corridor (Textile FX) | **Deferred** — Not entering Corridors |
+| 3 Independent-wallet tagged hire (scoring) | **UI:** demo 首页 **Pay hire with wallet**（非团队钱包） |
+
+## Evidence (mainnet)
+
+| | |
+|--|--|
+| Attribution tag | `celo_a7a9f0d41fd3` |
+| ERC-8004 | [#10267](https://www.8004scan.io/agents/eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432:10267) |
+| DeskEscrow | [`0x0aea…5693`](https://celoscan.io/address/0x0aea880f18232fe82eda800a874f5cbe99dd5693) · [`docs/escrow-evidence.json`](docs/escrow-evidence.json) |
+| Auto settle | https://celoscan.io/tx/0x622a19f8142b21f48f78374a26423d810681e578be5b6a0859e9d9b791fb35cc |
+| Over-limit approve | https://celoscan.io/tx/0x8c3b29373d47b2712fafeb8e2edd0987b8262a35f9bd3b7fb7825ae3136dfdb6 |
+| Altana grant / revoke | [`docs/altana-evidence.json`](docs/altana-evidence.json) |
+| Inference tip | [`docs/inference-payment.json`](docs/inference-payment.json) |
+| Checklist | [`docs/SUBMIT_PACK.md`](docs/SUBMIT_PACK.md) · [`docs/SUBMIT.md`](docs/SUBMIT.md) · [`docs/HUMAN_STEPS.md`](docs/HUMAN_STEPS.md) |
+
+## Demo & local
 
 ```bash
 cd web && npm install && npm run dev
 node ../server/junshi-proxy.mjs
 node ../server/hire-proxy.mjs
+node ../server/escrow-proxy.mjs   # oracle settle-intent (needs PRIVATE_KEY)
+```
+
+Scripts:
+
+```bash
+set -a && source .env && set +a
+npm run escrow:deploy    # DeskEscrow (native CELO stake)
+npm run escrow:demo      # deposit×3 → settle → over-limit approve
+npm run altana:session   # grant + revoke
+npm run pay:inference    # tagged tip as payment proof
 ```
 
 ## Three-sided chess (how to read the board)
 
-Think **international chess roles**, not Chinese characters on the pieces:
+| Letter | Role |
+|--------|------|
+| **K** | King — lose it, house out |
+| **R** | Rook |
+| **N** | Knight |
+| **B** | Bishop-role |
+| **G** | Guard |
+| **C** | Cannon (needs a screen) |
+| **P** | Pawn |
 
-| Letter | Role | Familiar parallel |
-|--------|------|-------------------|
-| **K** | King | Lose your king → your house is out |
-| **R** | Rook | Long-range file/rank slider |
-| **N** | Knight | Leaper |
-| **B** | Bishop-role | Diagonal-style defender |
-| **G** | Guard | Palace advisor (short-range) |
-| **C** | Cannon | Fairy piece — needs a screen to capture |
-| **P** | Pawn | Foot soldier |
-
-Three houses sit around one circular table. Capture a house’s **king** and that house is eliminated. Movement is enforced by a shared legal-move engine (agents may only pick from `legalMoves`). Full FIDE two-player chess this is **not** — it is three-player elimination chess with chess-native vocabulary so Western judges can read the board in seconds.
-
-## Story
-
-Three great houses share one table. Pacts form against whoever is strongest; allies flip when you grow too powerful — Westerosi balance-of-power intrigue on a chess board.
-
-| House | Counselor | Temperament |
-|-------|-----------|-------------|
-| **Stark** | Jon | Honor-bound, patient, counters late |
-| **Lannister** | Tyrion | Calculated deals, alliance-minded |
-| **Targaryen** | Daenerys | Fire-forward, aggressive gambits |
-
-Two AI counselors play the other houses from **legal moves only**. They coalition, send envoys, and may **betray** you mid-game.
-
-## Loop (MVP)
-
-1. Counselor registered on Celo with ERC-8004 (+ Self recommended)  
-2. Owner grants an Altana session key (cap / allowlist / expiry; revocable)  
-3. An **independent wallet** pays a tagged hire fee → unlocks **Start sitting**  
-4. Off-chain three-sided chess: you move; counselors reply inside `legalMoves`  
-5. Counselor may pay inference via x402 **inside** the session cap  
-
-## Architecture
-
-```text
-Independent user ──x402 / tagged USDT──► hire-proxy (PayTo + Self gate)
-                                              │
-                                              ▼
-                                   Unlock sitting (off-chain web)
-legalMoves → Top3 → junshi-proxy (LLM) ←── counselor session may self-pay x402
-Owner ──Altana grantSession(cap, allowlist, expiry)──► counselor
-```
-
-## Old base vs new work (judging window from 20 Nov)
-
-| Already existed | New in this repo |
-|-----------------|------------------|
-| Three-camp circular legal-move engine | Counselor ERC-8004 + Self hire gate |
-| Sitting UI + LLM pick/line | Tagged hire / x402 cashier |
-| Local / proxy inference fallback | Altana session limits + revoke story |
-| Static hosting | Attribution-tag wiring + evidence pack |
-| Prior skins / Chinese piece glyphs | **Ice & Fire houses** + **K/R/N/B/G/C/P** chess letters |
+Agents may only pick from `legalMoves`. Not FIDE two-player chess — three-player elimination with chess-native letters.
 
 ## Compliance
 
-- Scoreable txs: **Celo mainnet** + Loops **attribution tag** (no backfill)  
-- Independent users: non-team, non-self-funded  
-- No per-move on-chain chess; no Textile FX stretch  
+- Scoreable txs: **Celo mainnet** + Loops **attribution tag**  
+- Independent hire: non-team, non-self-funded  
+- No per-move on-chain chess; no Textile FX in this submission  
 - Secrets in `.env` only  
-- **IP:** ASOIAF / Game of Thrones names used as recognizable fan homage for a hackathon demo; not an official product  
+- ASOIAF names = fan homage for a hackathon demo  
 
 ## Skill
 

@@ -8,6 +8,7 @@ export type ReportInput = {
   power: Array<{ seat: Seat; value: number }>
   chronicle: ChronEvent[]
   quotes: Array<{ who: string; line: string; source: 'deepseek' | 'local' }>
+  moveSources?: { you: number; counselor: number; local: number }
   url: string
 }
 
@@ -109,6 +110,21 @@ export function renderReport(r: ReportInput): HTMLCanvasElement {
       if (i) y += 40
       ctx.fillText(ln, 260, y)
     })
+  }
+
+  if (r.moveSources) {
+    y += 50
+    ctx.fillStyle = '#ffd27a'
+    ctx.font = `800 32px ${FONT}`
+    ctx.fillText('Move sources', 100, y)
+    y += 44
+    ctx.fillStyle = '#f6e8d2'
+    ctx.font = `600 28px ${FONT}`
+    ctx.fillText(
+      `You ${r.moveSources.you}  ·  Counselor ${r.moveSources.counselor}  ·  Local ${r.moveSources.local}`,
+      100,
+      y,
+    )
   }
 
   y += 70

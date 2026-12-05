@@ -1,54 +1,39 @@
 # 需人工完成的主网步骤（截止前）
 
-代码与演示站已就绪；下列项依赖你的 Loops 登录、私钥与独立用户钱包，**本地无法代签**。
+代码与演示站已就绪；下列项依赖你的 Loops 登录、私钥与**独立用户钱包**，本地无法代签计分雇佣。
 
-## 1. Loops 登录与报名（拿 tag）
+## 已完成
 
-**已完成（2026-12-05）：** 已登录 `rectinajh@gmail.com`，已 enroll。
+| 步骤 | 状态 |
+|------|------|
+| 1 Loops 登录 / tag | `celo_a7a9f0d41fd3` |
+| 2 ERC-8004 | `agentId=10267` · PayTo=`0xB675…1b33` |
+| 3 Altana grant+revoke | [`altana-evidence.json`](./altana-evidence.json) |
+| 4 DeskEscrow 部署+自动放款+超限批 | [`escrow-evidence.json`](./escrow-evidence.json) |
+| 5 打标推理小费 | [`inference-payment.json`](./inference-payment.json) |
 
-| | |
-|--|--|
-| Attribution tag | `celo_a7a9f0d41fd3` |
-| dataSuffix | `0x63656c6f5f613761396630643431666433110080218021802180218021802180218021` |
+## 下一步（计分关键）
 
-已写入本地 `.env` 与服务器 `hire.env`（`attributionTagPresent=true`）。
+### 独立用户雇佣（计分关键）
 
-**第 2 步已完成：** ERC-8004 `agentId=10267`；PayTo=agent 钱包；打标 tip 已发。
+独立钱包示例：`0x2467cCc560323C3aF7CC91a17ee9CFF6500dcdA7`（勿用 PayTo `0xB675…`）。  
+雇佣价 **0.01 USDT**/次（Celo USDT）。PayTo 为 EIP-7702，带标 CELO tip 会失败。
 
-| | |
-|--|--|
-| Agent wallet / PayTo | `0xB675d67909185f5E983EC51b2AED14667eA31b33` |
-| Register tx | https://celoscan.io/tx/0x3b152620427ea040d299deb3780b76f7ed063cca5f31fab2214285a346dcea3c |
-| Tagged tip | https://celoscan.io/tx/0xcf9b433253b79f2405d6eec71d21eec836600b04c9d2e2e8eaef94c827351517 |
+1. 确认钱包有 ≥0.01 Celo USDT  
+2. 打开 https://www.sanguoxiangqi.cn/celo-junshi/  
+3. 点 **Pay hire with wallet** → 确认（自动打标）  
+4. Hired 后点 **Start sitting**  
+5. tx 填进 [`SUBMIT.md`](./SUBMIT.md) Independent hire tx  
 
-下一步：Altana session + Self；再用**独立钱包**付一笔雇佣（勿自转）。
+**不要用 PayTo 同地址自转。** Local demo 不计分。
 
-## 2. ERC-8004 注册
+### 提交前再确认
 
-先把 `agent/agent.json` 部署在 `https://www.sanguoxiangqi.cn/celo-junshi/agent.json`（已部署），再：
+1. `git push` 公开仓 https://github.com/rectinajh/dapan-junshi-celo（含 contracts / evidence / hire UI）  
+2. 按 [`SUBMIT_PACK.md`](./SUBMIT_PACK.md) 跑 `loops project create`（先 draft，再 `--confirm`）
 
-```bash
-PRIVATE_KEY=0x… ATTRIBUTION_TAG=… AGENT_URI=https://www.sanguoxiangqi.cn/celo-junshi/agent.json \
-  npm run register:8004
-```
+## 可选
 
-把返回的 `agentId` 填回 `agent.json` 的 `registrations` 并再上传；Self Agent ID 按 [Self 文档](https://docs.self.xyz/docs/agent-id/overview) 绑同一军师。
-
-## 3. Altana session
-
-按 [`scripts/altana-session.md`](../scripts/altana-session.md) 创建钱包、grant、revoke；hash 写入 `SUBMIT.md`。
-
-## 4. 独立用户雇佣
-
-用**团队外**钱包付一笔打标 USDT/小额 CELO 到 PayTo → 在演示站粘贴 tx → 验单解锁 → 坐镇一局。自转不计分。
-
-## 5. 提交
-
-```bash
-loops project create --event agents-open-for-business \
-  --name "Dapan Junshi" \
-  --repoUrl https://github.com/rectinajh/dapan-junshi-celo \
-  --tagline "Hire a capped three-sided-chess counselor on Celo" \
-  --demoUrl https://www.sanguoxiangqi.cn/celo-junshi/
-# 先看 draft，确认后再加 --confirm
-```
+- Self Protocol 真挂载（当前 hire 闸门用 `SELF_VERIFIED=1`）  
+- Agent Vault 登录截图  
+- `JUNSHI_REQUIRE_PAYMENT=1` + `INFERENCE_PAYMENT_TX=<hash>` 打开推理 402 闸 

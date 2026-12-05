@@ -10,6 +10,14 @@ const MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat'
 const BASE = (process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com').replace(/\/$/, '')
 const UPSTREAM_TIMEOUT_MS = Number(process.env.UPSTREAM_TIMEOUT_MS || 3600)
 const RATE_PER_MIN = Number(process.env.RATE_PER_MIN || 30)
+/** When 1, require X-Payment-Proof: 0x… tagged tip hash (or INFERENCE_PAYMENT_TX allowlist). */
+const REQUIRE_PAYMENT = process.env.JUNSHI_REQUIRE_PAYMENT === '1'
+const PAYMENT_ALLOW = new Set(
+  String(process.env.INFERENCE_PAYMENT_TX || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean),
+)
 
 const ORIGIN_OK = [
   /^https:\/\/([a-z0-9-]+\.)*qmuse\.pub$/,
@@ -41,7 +49,7 @@ function cors(req, res) {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Vary', 'Origin')
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Payment-Proof')
     res.setHeader('Access-Control-Max-Age', '600')
   }
 }
@@ -141,6 +149,15 @@ const server = http.createServer(async (req, res) => {
   const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '')
   if (!rateOk(ip)) return send(res, 429, { error: 'rate_limited' })
   if (!API_KEY) return send(res, 503, { error: 'no_key' })
+  if (REQUIRE_PAYMENT) {
+    const proof = String(req.headers['x-payment-proof'] || '').toLowerCase()
+    if (!/^0x[0-9a-f]{64}$/.test(proof) || (PAYMENT_ALLOW.size > 0 && !PAYMENT_ALLOW.has(proof))) {
+      return send(res, 402, {
+        error: 'payment_required',
+        detail: 'Send X-Payment-Proof: <tagged Celo tx hash> (npm run pay:inference)',
+      })
+    }
+  }
   let payload
   try {
     payload = await readJson(req)
