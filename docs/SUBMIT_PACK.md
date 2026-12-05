@@ -78,8 +78,8 @@ loops project create --event agents-open-for-business \
   --repo-url https://github.com/rectinajh/dapan-junshi-celo \
   --demo-url https://www.sanguoxiangqi.cn/celo-junshi/ \
   --bounty-ids 8e75a6d8-8da4-483d-82bf-2274df0356f0 \
-  --screenshot assets/screenshot-hire.jpg \
-  --screenshot assets/screenshot-board.jpg
+  --screenshot assets/shots/lobby.png \
+  --screenshot assets/shots/board.png
 # 看完 draft，你自己决定是否加 --confirm
 ```
 
