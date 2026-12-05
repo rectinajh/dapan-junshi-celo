@@ -1,0 +1,17 @@
+{
+  "name": "dapan-junshi-celo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "proxy:junshi": "node server/junshi-proxy.mjs",
+    "proxy:hire": "node server/hire-proxy.mjs",
+    "register:8004": "node scripts/register-8004.mjs",
+    "send:tagged": "node scripts/send-tagged-tx.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

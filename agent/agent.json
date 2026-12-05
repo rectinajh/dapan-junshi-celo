@@ -1,0 +1,20 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "大盘军师 · 付费坐镇",
+  "description": "三人象棋坐镇军师：链下合法着择着与台词；Celo 上收雇佣费、Altana session 限额内付推理费。未经验身的 agent 不得收费上桌。",
+  "image": "https://www.sanguoxiangqi.cn/celo-junshi/cover.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://www.sanguoxiangqi.cn/celo-junshi/"
+    },
+    {
+      "name": "hire",
+      "endpoint": "https://www.sanguoxiangqi.cn/celo-api/hire"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "supportedTrust": ["reputation", "self-agent-id"],
+  "registrations": []
+}

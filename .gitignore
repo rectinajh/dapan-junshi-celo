@@ -1,0 +1,9 @@
+web/node_modules/
+web/dist/
+web/.qmuse/
+.agents/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
