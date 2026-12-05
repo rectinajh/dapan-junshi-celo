@@ -65,7 +65,9 @@ Not entering: Stablecoin Corridors (Textile FX).
 | Self Agent ID（可选，env 闸门） | `54bc296c-b642-4ad4-810e-55a0f7ad6ef5` |
 | Agent Vault（可选，需登录截图） | `4379f770-3b52-4bb9-93cf-a2853765658f` |
 
-## 一键 create（先 draft）
+## 一键 create（先 draft；官方必填比 README 多）
+
+缺 **logo / videoUrl / Team contacts / X handles / Follow 确认** 时 create 会直接 `FIELDS_REQUIRED`。把 `<>` 换成你的真值后再跑：
 
 ```bash
 cd hackathons/loops-agents-open-2026
@@ -73,14 +75,25 @@ cd hackathons/loops-agents-open-2026
 loops project create --event agents-open-for-business \
   --name "Counselor's Table" \
   --tagline "Hire a capped Westerosi war agent on Celo — DeskEscrow, tagged hire, Altana session" \
-  --pitch "Off-chain three-sided chess; on Celo: DeskEscrow stake, tagged hire to ERC-8004 counselor, Altana session cap/revoke." \
-  --description "See README: DeskEscrow auto settle + over-limit approve; hire-proxy tagged USDT unlock; Altana grant/revoke + inference tip; agentId 10267. Demo https://www.sanguoxiangqi.cn/celo-junshi/. Not entering Corridors." \
+  --description "See README: DeskEscrow auto settle + over-limit approve; hire-proxy tagged 0.01 USDT unlock; Altana grant/revoke + inference tip; agentId 10267. Demo https://www.sanguoxiangqi.cn/celo-junshi/. Not entering Corridors." \
   --repo-url https://github.com/rectinajh/dapan-junshi-celo \
   --demo-url https://www.sanguoxiangqi.cn/celo-junshi/ \
-  --bounty-ids 8e75a6d8-8da4-483d-82bf-2274df0356f0 \
+  --logo assets/cover.png \
+  --video-url "<Loom或YouTube walkthrough>" \
   --screenshot assets/shots/lobby.png \
-  --screenshot assets/shots/board.png
-# 看完 draft，你自己决定是否加 --confirm
+  --screenshot assets/shots/board.png \
+  --bounty-ids 8e75a6d8-8da4-483d-82bf-2274df0356f0 \
+  --answer "Agent wallet=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
+  --answer "Payout wallet on Celo=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
+  --answer "ERC-8004 agent ID=10267" \
+  --answer "Attribution tag=celo_a7a9f0d41fd3" \
+  --answer "x402 PayTo address=0xB675d67909185f5E983EC51b2AED14667eA31b33" \
+  --answer "Named user=Table host / player who hires a capped AI counselor to sit a three-house elimination game; volume from hackathon demo + tagged mainnet hire." \
+  --answer "Altana Agent Wallets track details=Altana wallet 0xB675…1b33 (EIP-7702=EOA); session cap=1 USD₮/day allowlist=USDT expiry=2026-12-15; grant https://celoscan.io/tx/0x4bd64f647b8ac8417613880b5b81914b0fb2ad530710d281ae5139aea8665e50 revoke https://celoscan.io/tx/0xc2fd0e8f95b29e0c6143fd48da0febe23bde31c6907d38f9d194c3cf5fd77084" \
+  --answer "Team contacts=<姓名, email, Telegram, X>" \
+  --answer "Founder and/or Project Handles on X=<https://x.com/...>" \
+  --answer "Follow @Celo and @CeloDevs on X=yes"
+# 先看 draft；确认后再加 --confirm
 ```
 
 有 Self / Vault 证据时再追加 `--bounty-ids`。
